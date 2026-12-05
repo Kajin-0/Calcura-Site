@@ -218,6 +218,8 @@ function stripAriaHidden(html) {
 const idsByRoute = {};
 for (const [key, html] of Object.entries(rendered)) idsByRoute[PAGES[key]] = new Set(idsOf(html));
 const KNOWN_ROUTES = new Set(['/', '/classroom/', '/contact/', '/privacy/', '/terms/', '/app/', '/404.html']);
+const KNOWN_STATIC_LINKS = new Set(['/classroom-demonstration.png']);
+check(fs.existsSync(path.join(root, 'public/classroom-demonstration.png')), 'Authentic demonstration image link must resolve to its committed asset');
 
 for (const [key, html] of Object.entries(rendered)) {
   const label = `${key} page`;
@@ -322,7 +324,7 @@ for (const [key, html] of Object.entries(rendered)) {
       if (hash) check(idsByRoute[PAGES[key]].has(hash), `${label}: #${hash} has no target on this page`);
       continue;
     }
-    check(KNOWN_ROUTES.has(route), `${label}: internal link to unknown route ${a.href}`);
+    check(KNOWN_ROUTES.has(route) || KNOWN_STATIC_LINKS.has(route), `${label}: internal link to unknown route ${a.href}`);
     if (hash && idsByRoute[route]) check(idsByRoute[route].has(hash), `${label}: ${a.href} points at a missing section`);
   }
 }
