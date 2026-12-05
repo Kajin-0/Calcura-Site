@@ -8,7 +8,8 @@ function assertLegalPage(html, key) {
   const main = element(html, 'main');
   const text = textOf(main);
   check(text.includes('Brooks Invest LLC'), `${key}: approved operator/controller`);
-  check(/Effective date: October 4, 2026/.test(text) && /<time\b[^>]*datetime="2026-10-04"/i.test(main), `${key}: actual publication date`);
+  const date = key === 'privacy' ? ['December 5, 2026', '2026-12-05'] : ['October 4, 2026', '2026-10-04'];
+  check(text.includes(`Effective date: ${date[0]}`) && main.includes(`dateTime="${date[1]}"`) || text.includes(`Effective date: ${date[0]}`) && main.includes(`datetime="${date[1]}"`), `${key}: actual publication date`);
   check(anchors(main).some((a) => a.href === '/contact/'), `${key}: monitored contact route`);
   check(!/\b(?:TBD|TODO|PLACEHOLDER)\b|example\.com|\[(?:COMPANY|EMAIL|ADDRESS|STATE|DATE)\]/i.test(text), `${key}: no legal placeholders`);
   check(!/\b(?:COPPA|FERPA|GDPR|CCPA|HIPAA|SOC\s*2)\s+compliant|school-district approved|enterprise certified/i.test(text), `${key}: no unsupported certification claims`);

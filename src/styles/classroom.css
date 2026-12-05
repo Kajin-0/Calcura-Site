@@ -741,3 +741,17 @@
     width: 100%;
   }
 }
+
+/* Existing tier cards, with the current Pro feature inventory. */
+.tier-features {
+  padding-left: 1.2rem;
+  margin: 0 0 1.5rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.tier-features li + li { margin-top: 0.6rem; }
+
+.workspace-authentic { margin: 0; min-width: 0; }
+.workspace-authentic a { display: block; border-radius: var(--radius-lg); }
+.workspace-authentic img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.workspace-authentic figcaption { margin-top: 0.85rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }

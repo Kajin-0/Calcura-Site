@@ -27,33 +27,12 @@ const FLOW_STEPS = [
 
 function WorkspaceIllustration() {
   return (
-    <div className="workspace" aria-hidden="true">
-      <div className="workspace-window">
-        <div className="workspace-bar"><i /><i /><i /></div>
-        <div className="workspace-body">
-          <div className="workspace-side">
-            <span className="ws-nav is-active"><UsersIcon /> Classes</span>
-            <span className="ws-nav"><ClipboardIcon /> Assignments</span>
-            <span className="ws-nav"><ChartIcon /> Analytics</span>
-          </div>
-          <div className="workspace-main">
-            <div className="ws-title-row">
-              <span className="ws-line ws-line-title" />
-              <span className="status-chip live">Published</span>
-            </div>
-            <div className="ws-list">
-              <div className="ws-row"><span className="ws-avatar" /><span className="ws-lines"><span className="ws-line" /><span className="ws-line ws-line-short" /></span></div>
-              <div className="ws-row"><span className="ws-avatar" /><span className="ws-lines"><span className="ws-line" /><span className="ws-line ws-line-short" /></span></div>
-              <div className="ws-row"><span className="ws-avatar" /><span className="ws-lines"><span className="ws-line" /><span className="ws-line ws-line-short" /></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="workspace-code">
-        <span>Class join code</span>
-        <strong>••••••</strong>
-      </div>
-    </div>
+    <figure className="workspace-authentic">
+      <a href="/classroom-demonstration.png" aria-label="Open the full-size Teacher Free dashboard screenshot">
+        <img src="/classroom-demonstration.png" width="884" height="550" alt="Actual Teacher Free dashboard with a demonstration class, a published mixed assignment and recorded completion." fetchPriority="high" />
+      </a>
+      <figcaption>Actual Teacher Free workspace · synthetic demonstration coursework. Open the image for a closer view.</figcaption>
+    </figure>
   );
 }
 
@@ -69,8 +48,8 @@ export default function ClassroomPage() {
             <h1 id="classroom-title">Calcura Classroom</h1>
             <p className="classroom-hero-lead">Your classes. Their practice. A clearer view.</p>
             <p className="page-hero-text">
-              Create classes, publish calculus assignments, and see progress from the same free Calcura app your
-              students already use.
+              Assign interactive calculus practice and review recorded mathematical performance.
+              Students work in the free Calcura app; you manage the teaching workflow here.
             </p>
             <div className="page-hero-actions">
               <a className="button" href={TEACHER_SIGN_UP_URL}>Create free teacher account <Arrow /></a>
@@ -118,15 +97,19 @@ export default function ClassroomPage() {
             </div>
             <div>
               <dt><span className="tool-icon"><ClipboardIcon /></span>Assignment authoring</dt>
-              <dd>Choose practice families, problem counts, and difficulty. Edit drafts, publish assignments, duplicate them, or archive them when finished.</dd>
+              <dd>Assign Guided walkthroughs, independent Free Play problems, or mixed-mode coursework. Choose supported techniques and difficulty, preview the complete student experience, then publish.</dd>
             </div>
             <div>
               <dt><span className="tool-icon"><ChartIcon /></span>Dashboard and analytics</dt>
-              <dd>See completion, accuracy, and attempts from recorded assignment results. Look across classes or into an individual assignment.</dd>
+              <dd>Track completion and terminal outcomes across classes, assignments, and individual student coursework. Missing results are not incorrect answers; personal practice remains private.</dd>
             </div>
             <div>
-              <dt><span className="tool-icon"><SlidersIcon /></span>Problem-level controls <span className="status-chip">Pro</span></dt>
-              <dd>In draft assignments, regenerate individual problems, lock the ones you want to keep, and reorder them before publishing.</dd>
+              <dt><span className="tool-icon"><SlidersIcon /></span>Mathematical authoring <span className="status-chip">Pro</span></dt>
+              <dd>Regenerate, lock, and reorder problems. Edit mathematical parameters for supported structures, save exact questions and reusable templates, and inspect worked answer keys.</dd>
+            </div>
+            <div>
+              <dt><span className="tool-icon"><ChartIcon /></span>Instructional diagnostics <span className="status-chip">Pro</span></dt>
+              <dd>Inspect observed skill performance, compare proven overlapping Guided and Free Play families, create review drafts, and export a gradebook. Every rate includes its evidence count.</dd>
             </div>
           </dl>
         </div>
@@ -137,21 +120,29 @@ export default function ClassroomPage() {
           <div className="section-heading">
             <div className="eyebrow">Product tiers</div>
             <h2 id="classroom-tiers-title">Start teaching. Add control when you need it.</h2>
-            <p>Teacher and Pro are available now. Organizational tiers are part of the roadmap, not self-service checkout products.</p>
+            <p>Teacher Free is available now. Pro adds the capabilities below; check billing availability in your workspace. Organizational tiers remain planned, not self-service purchases.</p>
           </div>
 
           <div className="tier-grid">
             <article className="classroom-tier" data-tier="Teacher" aria-labelledby="teacher-tier-title">
-              <div className="tier-heading"><h3 id="teacher-tier-title">Teacher</h3></div>
+              <div className="tier-heading"><h3 id="teacher-tier-title">Teacher Free</h3></div>
               <p className="classroom-tier-price">Free</p>
-              <p className="tier-detail">Classes, join codes, assignment creation and publication, student progress, and basic analytics.</p>
+              <p className="tier-detail">Classes and join codes, Guided and Free Play assignments, mixed-mode practice, complete interactive previews, basic outcome analytics, and individual coursework progress.</p>
               <a className="button button-secondary" href={TEACHER_SIGN_UP_URL}>Create free teacher account</a>
             </article>
             <article className="classroom-tier is-featured" data-tier="Pro" aria-labelledby="pro-tier-title">
               <div className="tier-heading"><h3 id="pro-tier-title">Pro</h3></div>
               <p className="classroom-tier-price">$19<span> / month</span><span className="classroom-annual-price">or $149 / year · USD</span></p>
-              <p className="tier-detail">Everything in Teacher, plus problem-level assignment editing: regenerate, lock, and reorder problems before publishing.</p>
-              <a className="button" href={PRO_BILLING_URL}>Get Calcura Pro <Arrow /></a>
+              <p className="tier-detail">Recurring billing. Save $79 a year (34.65%) versus twelve monthly payments.</p>
+              <p className="tier-detail">Everything in Teacher Free, plus mathematical authoring and deeper instructional diagnostics.</p>
+              <ul className="tier-features">
+                <li>Regenerate, lock, and reorder individual questions.</li>
+                <li>Edit supported mathematical parameters and save exact configured questions.</li>
+                <li>Reuse assignment templates and inspect worked answer keys.</li>
+                <li>Review student-by-skill matrices, validated Guided/Free Play comparisons, and recorded Guided step diagnostics.</li>
+                <li>Create instructor-controlled remediation drafts and export gradebook CSV files.</li>
+              </ul>
+              <a className="button" href={PRO_BILLING_URL}>View Pro billing <Arrow /></a>
             </article>
           </div>
 
@@ -161,7 +152,10 @@ export default function ClassroomPage() {
             <article data-tier="University"><div><h3>University</h3><span className="status-chip muted">Quote-only · planned</span></div><p>For institutional requirements. Discuss a future deployment through an individual inquiry.</p></article>
           </div>
           <p className="tier-note">
-            Pro is the current self-service paid upgrade. Team, School, and University are not available to purchase online.{' '}
+            Parameter editing covers supported structures, not arbitrary integrals. Mode comparisons describe validated family or skill correspondence, not identical questions. Step diagnostics require compatible assigned Guided results; some steps remain problem-specific, and older results may have no diagnostic evidence.
+          </p>
+          <p className="tier-note">
+            Pro pricing is $19 USD/month or $149 USD/year, recurring. Purchase availability is confirmed in workspace Billing; a Checkout return alone does not confirm payment. Team, School, and University are not available to purchase online.{' '}
             <a className="text-link" href="/contact/">Discuss institutional requirements <Arrow /></a>
           </p>
         </div>
@@ -199,11 +193,31 @@ export default function ClassroomPage() {
             </details>
             <details name="classroom-faq">
               <summary>Do I need Pro to start teaching?<PlusIcon /></summary>
-              <p>No. Teacher includes classes, join codes, assignments, student progress, and basic analytics. You can upgrade to Pro from Billing in your teacher workspace for problem-level assignment controls.</p>
+              <p>No. Teacher includes classes, join codes, assignments, student progress, and basic analytics. Pro adds supported mathematical authoring, answer keys, templates, instructional diagnostics, remediation drafts, and CSV export. Open workspace Billing to check upgrade availability.</p>
             </details>
             <details name="classroom-faq">
               <summary>What does the progress view measure?<PlusIcon /></summary>
-              <p>Dashboard and assignment analytics summarize recorded assignment results. They are not a live activity tracker and do not report every independent practice session.</p>
+              <p>Completion counts both correct and surrendered terminal results. Terminal correctness is correct results divided by all recorded terminal results. Missing results are not wrong answers. Guided step submissions and Free Play whole-answer submissions are separate; these measures do not prove mastery.</p>
+            </details>
+            <details name="classroom-faq">
+              <summary>How do I publish my first assignment?<PlusIcon /></summary>
+              <p>After verifying your email, open Classes, create a class, and share its join code. Open that class and choose New assignment. Add a Guided block and a Free Play block, select supported techniques and problem counts, create the draft, inspect Preview, then publish. Students sign in to the free app, open My Calcura → Coursework, join with the code, and launch the assignment.</p>
+            </details>
+            <details name="classroom-faq">
+              <summary>How do Pro authoring and follow-up practice work?<PlusIcon /></summary>
+              <p>In a draft, open an individual question to edit its supported parameters, inspect worked answers, or test the student preview. Configured questions are exact same-for-all questions; generated individualized previews are representative. Save a reusable template for later drafts. From eligible analytics review signals, create a class-level remediation draft, review its blocks and due date, and publish only when you choose.</p>
+            </details>
+            <details name="classroom-faq">
+              <summary>What do comparisons and step diagnostics tell me?<PlusIcon /></summary>
+              <p>They describe recorded assigned work, not learning causality or validated mastery. Individual review signals require at least five comparable terminal observations per mode. Guided step diagnostics report counted submissions and correct or surrendered outcomes where compatible evidence exists. No raw answers, scratchwork, or keystrokes are collected. Export authorized class gradebooks from the analytics view; missing terminal correctness remains unavailable.</p>
+            </details>
+            <details name="classroom-faq">
+              <summary>How do I manage or cancel Pro?<PlusIcon /></summary>
+              <p>Workspace owners and admins manage billing. Open Billing to see the current plan, recurring interval, payment attention, and cancellation timing. Use Manage billing for the Stripe Customer Portal. Scheduled cancellation keeps Pro through the paid period; after expiry, ordinary Teacher Free tools and students’ existing coursework remain available. If a Checkout return is still pending, choose Check plan status or contact support.</p>
+            </details>
+            <details name="classroom-faq">
+              <summary>What can teachers see, and where can I get help?<PlusIcon /></summary>
+              <p>Authorized class staff can see assigned-work results and eligible minimal step outcomes. Personal practice, raw answers, and private scratchwork are not instructor analytics. See the <a href="/privacy/">privacy policy</a>, or use <a href="/contact/">Contact</a> for sign-in, join-code, billing, synchronization, access, or deletion help. Never send one-time codes, tokens, card details, or unnecessary student records.</p>
             </details>
             <details name="classroom-faq">
               <summary>Can a school or university purchase online?<PlusIcon /></summary>

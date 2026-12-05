@@ -17,7 +17,12 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Classroom information</h2>
-        <p>Classroom information includes workspace and class membership, enrollment, assignment metadata, and analytics available to authorized educators. Relevant enrolled-student progress may be visible to authorized class staff; account information is not made generally public.</p>
+        <p>Classroom information includes workspace and class membership, enrollment, assignment metadata, and analytics available to authorized educators. Relevant enrolled-student progress may be visible to authorized class staff; account information is not made generally public. Personal practice history is not available to instructors.</p>
+      </section>
+      <section>
+        <h2>Assigned Guided step diagnostics</h2>
+        <p>Compatible clients may attach minimal evidence to a completed assigned Guided result: step ordinal, an authored instructional role or answer-contract identifier where available, counted submissions, and a correct or surrendered disposition, with schema and generated-model provenance. Older or resumed work may lack this evidence. Authorized Pro instructors can inspect these assigned-work diagnostics; students never need a paid plan.</p>
+        <p>This evidence does not include raw answers, LaTeX histories, keystrokes, scratchwork, clipboard contents, device identifiers, detailed interaction timelines, abandoned drafts, or personal-practice steps. Diagnostic rows follow the associated educational result’s deletion lifecycle; archival is not automatic deletion.</p>
       </section>
       <section>
         <h2>Billing information</h2>

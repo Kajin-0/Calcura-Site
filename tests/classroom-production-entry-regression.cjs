@@ -62,8 +62,8 @@ check(mainAnchors.filter((a) => a.href === SIGN_UP).length >= 3, 'Rendered Class
 check(mainAnchors.filter((a) => a.href === SIGN_IN).length >= 2, 'Rendered Classroom must retain teacher sign-in at least twice');
 check(mainAnchors.filter((a) => a.href === PRO_BILLING).length === 1, 'Rendered Classroom must expose billing only for the Pro purchase CTA');
 check(
-  anchors(element(classroom, 'article', 'data-tier="Pro"')).some((a) => a.href === PRO_BILLING && a.text === 'Get Calcura Pro' && a.className === 'button'),
-  'Pro CTA must say Get Calcura Pro and link directly to workspace billing'
+  anchors(element(classroom, 'article', 'data-tier="Pro"')).some((a) => a.href === PRO_BILLING && a.text === 'View Pro billing' && a.className === 'button'),
+  'Pro CTA must say View Pro billing and link directly to workspace billing'
 );
 check(
   anchors(element(classroom, 'article', 'data-tier="Teacher"')).some((a) => a.href === SIGN_UP && a.text === 'Create free teacher account'),
@@ -71,7 +71,7 @@ check(
 );
 check(mainAnchors.filter((a) => a.href === '/app/').length === 2, 'Rendered Classroom must route students to the free app exactly twice');
 
-check(classroomText.includes('Teacher and Pro are available now.'), 'The page must explain current Teacher and Pro availability');
+check(classroomText.includes('Teacher Free is available now.'), 'The page must explain current Teacher and Pro availability');
 check(!/Live now|Available now/.test(classroomText), 'Redundant live and availability badges must stay removed');
 check(/six-digit code/.test(classroomText) && /created when you verify the code/.test(classroomText), 'New teachers must understand the existing email-code account creation flow');
 
@@ -138,7 +138,7 @@ const corpus = [
   classroomText,
   textOf(contact),
 ].join('\n');
-for (const obsolete of [/request (?:a )?pilot/i, /founding[- ]pilot/i, /pilot pricing/i, /Small Team/, /\$(?:39|79|199)\b/, /production authentication.*remain/i, /seat controls/i, /CSV export/i]) {
+for (const obsolete of [/request (?:a )?pilot/i, /founding[- ]pilot/i, /pilot pricing/i, /Small Team/, /\$(?:39|199)\b/, /production authentication.*remain/i, /seat controls/i]) {
   check(!obsolete.test(corpus), `Obsolete or unsupported claim must not return: ${obsolete}`);
 }
 check(!/DashboardPreview|PORTAL PREVIEW|M\. Chen|486|71%/.test(page + classroomText), 'Do not represent fabricated dashboard users or metrics as the product');
@@ -168,4 +168,13 @@ check(!/founding/i.test(page + classroomText), 'Do not advertise an unimplemente
 check(!/checkout\.stripe\.com|price_[a-z0-9]+|buy\.stripe\.com/i.test(page + classroom), 'Public copy must not invent billing checkout authority');
 check(metadata.includes('href="https://calcura.study/classroom/"') && metadata.includes('Calcura Classroom is live.'), 'Canonical and metadata must reflect the real Classroom page');
 
+for (const claim of ['mixed-mode', 'interactive previews', 'supported mathematical parameters', 'exact configured questions', 'assignment templates', 'worked answer keys', 'student-by-skill', 'Guided/Free Play', 'step diagnostics', 'remediation drafts', 'CSV']) {
+  check(classroomText.toLowerCase().includes(claim.toLowerCase()), `Current implemented feature: ${claim}`);
+}
+check(classroomText.includes('$79') && classroomText.includes('34.65%'), 'Annual savings must equal 12 × $19 − $149');
+check(classroomText.includes('not arbitrary integrals') && classroomText.includes('older results may have no diagnostic evidence'), 'Material mathematical and evidence limits must be explicit');
+check(classroomText.includes('Purchase availability is confirmed in workspace Billing'), 'Do not promise unverified immediate purchase');
+const privacy = textOf(renderPage('privacy'));
+check(privacy.includes('Assigned Guided step diagnostics') && privacy.includes('Personal practice history is not available to instructors'), 'Current assigned-work diagnostics and privacy boundary must be disclosed');
+check(privacy.includes('does not include raw answers') && privacy.includes('deletion lifecycle'), 'Diagnostic minimization and lifecycle must be disclosed');
 console.log(`classroom-production-entry-regression passed (${checks} assertions)`);

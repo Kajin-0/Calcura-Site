@@ -8,7 +8,7 @@ export default function LegalPage({ title, intro, children }) {
           <div className="eyebrow">Calcura</div>
           <h1 id="legal-title">{title}</h1>
           <p className="page-hero-text">{intro}</p>
-          <p className="legal-effective">Effective date: <time dateTime="2026-10-04">October 4, 2026</time></p>
+          <p className="legal-effective">Effective date: <time dateTime={title === 'Privacy Policy' ? '2026-12-05' : '2026-10-04'}>{title === 'Privacy Policy' ? 'December 5, 2026' : 'October 4, 2026'}</time></p>
         </div>
       </section>
       <article className="shell legal-content" aria-label={title}>
