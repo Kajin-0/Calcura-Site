@@ -29,7 +29,7 @@ function WorkspaceIllustration() {
   return (
     <figure className="workspace-authentic">
       <a href="/classroom-demonstration.png" aria-label="Open the full-size Teacher Free dashboard screenshot">
-        <img src="/classroom-demonstration.png" width="884" height="550" alt="Actual Teacher Free dashboard with a demonstration class, a published mixed assignment and recorded completion." fetchPriority="high" />
+        <img src="/classroom-demonstration.png" width="1200" height="750" alt="Actual Teacher Free dashboard with a demonstration class, a published mixed assignment and recorded completion." fetchPriority="high" />
       </a>
       <figcaption>Actual Teacher Free workspace · synthetic demonstration coursework. Open the image for a closer view.</figcaption>
     </figure>
@@ -56,7 +56,7 @@ export default function ClassroomPage() {
               <a className="button button-secondary" href={TEACHER_SIGN_IN_URL}>Teacher sign in</a>
             </div>
             <p className="classroom-account-note">
-              Teacher is free. No credit card required. Create your account with your email and a six-digit code.
+              Teacher Free costs $0. No credit card required. Create your account with your email and a six-digit code.
             </p>
             <a className="text-link" href={WEB_APP_URL}>Here to practice? Open the free student app <Arrow /></a>
           </div>
@@ -189,11 +189,11 @@ export default function ClassroomPage() {
           <div className="faq-list">
             <details name="classroom-faq" open>
               <summary>How do I create a teacher account?<PlusIcon /></summary>
-              <p>Choose Create free teacher account, enter your email, and verify the six-digit code sent to you. Your free Teacher workspace is created when you verify the code.</p>
+              <p>Choose Create free teacher account, enter your email, and verify the six-digit code sent to you. Your Teacher Free workspace is created when you verify the code.</p>
             </details>
             <details name="classroom-faq">
               <summary>Do I need Pro to start teaching?<PlusIcon /></summary>
-              <p>No. Teacher includes classes, join codes, assignments, student progress, and basic analytics. Pro adds supported mathematical authoring, answer keys, templates, instructional diagnostics, remediation drafts, and CSV export. Open workspace Billing to check upgrade availability.</p>
+              <p>No. Teacher Free includes classes, join codes, assignments, student progress, and basic analytics. Pro adds supported mathematical authoring, answer keys, templates, instructional diagnostics, remediation drafts, and CSV export. Open workspace Billing to check upgrade availability.</p>
             </details>
             <details name="classroom-faq">
               <summary>What does the progress view measure?<PlusIcon /></summary>
@@ -201,7 +201,7 @@ export default function ClassroomPage() {
             </details>
             <details name="classroom-faq">
               <summary>How do I publish my first assignment?<PlusIcon /></summary>
-              <p>After verifying your email, open Classes, create a class, and share its join code. Open that class and choose New assignment. Add a Guided block and a Free Play block, select supported techniques and problem counts, create the draft, inspect Preview, then publish. Students sign in to the free app, open My Calcura → Coursework, join with the code, and launch the assignment.</p>
+              <p>After verifying your email, open Classes, create a class, and share its join code. Open that class, choose New assignment, enter a title and optional due date, and choose Create draft. Add a Guided block and a Free Play block, select supported techniques and problem counts, inspect Preview questions, then publish. Students sign in to the free app, open Classroom assignments (or My Calcura → Coursework), join with the code, and launch the assignment.</p>
             </details>
             <details name="classroom-faq">
               <summary>How do Pro authoring and follow-up practice work?<PlusIcon /></summary>
@@ -233,7 +233,7 @@ export default function ClassroomPage() {
             <div>
               <div className="eyebrow">Calcura Classroom</div>
               <h2 id="classroom-start-title">Your next class starts here.</h2>
-              <p>Create your free Teacher workspace. No credit card required.</p>
+              <p>Create your Teacher Free workspace. No credit card required.</p>
             </div>
             <div className="start-actions">
               <a className="button button-white" href={TEACHER_SIGN_UP_URL}>Create free teacher account <Arrow /></a>

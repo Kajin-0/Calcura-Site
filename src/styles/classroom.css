@@ -318,6 +318,12 @@
   background: var(--surface-raised);
 }
 
+@media (min-width: 48.0625rem) {
+  .tools-grid > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .tools-grid dt {
   display: flex;
   flex-wrap: wrap;
@@ -387,8 +393,35 @@
   color: var(--on-dark-muted);
 }
 
+.classroom-tier.is-featured .tier-features {
+  color: #e6e3ee;
+}
+
+.classroom-tier.is-featured .tier-features li::marker {
+  color: var(--on-dark-muted);
+}
+
+.classroom-tier.is-featured .button {
+  border-color: var(--on-dark);
+  background: var(--on-dark);
+  color: var(--surface-dark);
+}
+
+.classroom-tier.is-featured .button:hover {
+  border-color: #e6e3ee;
+  background: #e6e3ee;
+  color: var(--surface-dark);
+}
+
+.classroom-tier.is-featured .button:active {
+  border-color: #d5d0dc;
+  background: #d5d0dc;
+  color: var(--surface-dark);
+}
+
 .classroom-tier.is-featured .button:focus-visible {
-  outline-color: var(--accent-on-dark);
+  outline: 3px solid var(--accent-on-dark);
+  outline-offset: 3px;
 }
 
 .tier-heading {
@@ -744,8 +777,9 @@
 
 /* Existing tier cards, with the current Pro feature inventory. */
 .tier-features {
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
   margin: 0 0 1.5rem;
+  list-style: disc;
   color: var(--ink-2);
   line-height: 1.65;
 }
