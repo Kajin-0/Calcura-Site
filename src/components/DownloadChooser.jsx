@@ -1,7 +1,7 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useDownloadChooserLifecycle } from '../site/useDownloadChooserLifecycle.js';
 import { ANDROID_DOWNLOAD_URL, PWA_INSTALL_URL } from '../site/links.js';
-import { AndroidIcon, Arrow, ChevronDown, GlobeIcon, ShareIcon } from './Icons.jsx';
+import { AndroidIcon, Arrow, ChevronDown, CloseIcon, GlobeIcon, ShareIcon } from './Icons.jsx';
 
 // Platform is read when the chooser opens, never during render, so the server-rendered markup
 // and the first client render are identical (no hydration mismatch) and always reflect the
@@ -22,6 +22,8 @@ export default function DownloadChooser({
   variant = 'secondary',
   shortLabel = '',
   align = 'start',
+  onOpen,
+  closeSignal = 0,
 }) {
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState('desktop');
@@ -37,7 +39,16 @@ export default function DownloadChooser({
 
   const closeChooser = useDownloadChooserLifecycle({ open, setOpen, rootRef, triggerRef });
 
+  const lastCloseSignalRef = useRef(closeSignal);
+  useEffect(() => {
+    if (closeSignal !== lastCloseSignalRef.current) {
+      lastCloseSignalRef.current = closeSignal;
+      if (open) closeChooser({ restoreFocus: false });
+    }
+  }, [closeSignal, open, closeChooser]);
+
   const openChooser = () => {
+    onOpen?.();
     setPlatform(detectPlatform());
     setOpen(true);
   };
@@ -82,7 +93,17 @@ export default function DownloadChooser({
           aria-labelledby={`${panelId}-title`}
           className="download-chooser-panel"
         >
-          <p id={`${panelId}-title`} className="download-chooser-title">Get Calcura</p>
+          <div className="download-chooser-head">
+            <p id={`${panelId}-title`} className="download-chooser-title">Get Calcura</p>
+            <button
+              type="button"
+              className="download-chooser-close"
+              aria-label="Close download options"
+              onClick={() => closeChooser()}
+            >
+              <CloseIcon />
+            </button>
+          </div>
           <div className="download-chooser-options">
             <a
               className="download-chooser-option"

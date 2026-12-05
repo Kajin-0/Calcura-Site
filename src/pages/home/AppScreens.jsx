@@ -423,7 +423,7 @@ const RANGES = ['7 Days', '30 Days', '90 Days', 'All Time'];
 const GLANCE = [
   ['Completion rate', '85.6%'],
   ['Solved on first attempt', '10.5%'],
-  ['Practice days', '8'],
+  ['Practice days', '5'],
   ['Total', '153'],
 ];
 const OUTCOMES = [
@@ -449,10 +449,10 @@ export function ProgressPreview() {
       <div
         className="app-screen app-progress-screen"
         role="img"
-        aria-label="Illustration of the Calcura Learning Progress report with sample practice data: completion rate, first-attempt success, practice days, outcomes, and a comparison with the previous period."
+        aria-label="Illustration of the Calcura Learning Progress report with illustrative sample data: completion rate, first-attempt success, practice days, outcomes, and a comparison with the previous period. Personal practice can sync to your account and stays private from instructors; authorized instructors access only assigned coursework evidence."
       >
         <div className="app-screen-inner" aria-hidden="true">
-          <DialogHeader title="Learning Progress" subtitle="Private progress tracking stored on this device." />
+          <DialogHeader title="Learning Progress" subtitle="Illustrative sample · Syncs to your account; private from instructors." />
           <div className="app-progress-body">
             <Segmented labels={RANGES} active={0} className="app-ranges" />
 

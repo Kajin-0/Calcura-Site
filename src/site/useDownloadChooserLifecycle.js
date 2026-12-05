@@ -28,7 +28,7 @@ export function useDownloadChooserLifecycle({ open, setOpen, rootRef, triggerRef
     restoreFocusRef.current = true;
     const panel = rootRef.current?.querySelector('[role="dialog"]');
     const focusables = () => Array.from(panel?.querySelectorAll(FOCUSABLE_SELECTOR) || []);
-    const first = focusables()[0];
+    const first = panel?.querySelector('.download-chooser-option') || focusables()[0];
     first?.focus();
 
     const handleKeyDown = (event) => {
@@ -59,14 +59,18 @@ export function useDownloadChooserLifecycle({ open, setOpen, rootRef, triggerRef
     };
 
     const handlePointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) closeChooser();
+      if (!rootRef.current?.contains(event.target)) {
+        const clickedInteractive =
+          event.target instanceof Element && Boolean(event.target.closest(FOCUSABLE_SELECTOR));
+        closeChooser({ restoreFocus: !clickedInteractive });
+      }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown, true);
     document.addEventListener('pointerdown', handlePointerDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', handleKeyDown, true);
       document.removeEventListener('pointerdown', handlePointerDown);
       if (restoreFocusRef.current && isConnected(triggerRef.current)) {
         triggerRef.current.focus();

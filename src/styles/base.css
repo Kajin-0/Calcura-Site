@@ -105,6 +105,10 @@ main:focus {
   outline: none;
 }
 
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Keep the footer at the bottom of short pages (404, Contact on tall screens). */
 .page {
   display: flex;

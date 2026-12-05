@@ -1,23 +1,31 @@
 import { useEffect } from 'react';
 
 // Same-page anchor links (including "/#features" while already on "/") scroll smoothly,
-// respect prefers-reduced-motion, honour the sticky header via CSS scroll-margin, and leave
-// the address bar clean afterwards. Skip links opt out so the browser can move keyboard focus.
+// respect prefers-reduced-motion, honour the sticky header via CSS scroll-margin, preserve the
+// URL hash for browser history, and transfer keyboard focus to the destination section.
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function clearLocationHash() {
-  if (!window.location.hash) return;
-  window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+function focusSection(target) {
+  if (!target.hasAttribute('tabindex')) {
+    target.setAttribute('tabindex', '-1');
+  }
+  target.focus({ preventScroll: true });
 }
 
-function scrollToSection(sectionId) {
+function scrollToSection(sectionId, { updateHistory = false, moveFocus = true } = {}) {
   const target = document.getElementById(sectionId);
   if (!target) return false;
+  if (updateHistory) {
+    const nextHash = `#${encodeURIComponent(sectionId)}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(window.history.state, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+    }
+  }
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-  clearLocationHash();
+  if (moveFocus) focusSection(target);
   return true;
 }
 
@@ -44,23 +52,33 @@ function onClick(event) {
   const sectionId = sectionIdFromAnchor(anchor);
   if (!sectionId) return;
   event.preventDefault();
-  scrollToSection(sectionId);
+  scrollToSection(sectionId, { updateHistory: true, moveFocus: true });
 }
 
 export function useSamePageNavigation() {
   useEffect(() => {
     document.addEventListener('click', onClick);
+    const onHashOrPop = () => {
+      if (window.location.hash.length > 1) {
+        const sectionId = decodeURIComponent(window.location.hash.slice(1));
+        scrollToSection(sectionId, { updateHistory: false, moveFocus: true });
+      }
+    };
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
 
     let frameId = 0;
     if (window.location.hash.length > 1) {
       const sectionId = decodeURIComponent(window.location.hash.slice(1));
       frameId = window.requestAnimationFrame(() => {
-        if (!scrollToSection(sectionId)) clearLocationHash();
+        scrollToSection(sectionId, { updateHistory: false, moveFocus: false });
       });
     }
 
     return () => {
       document.removeEventListener('click', onClick);
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
       if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, []);

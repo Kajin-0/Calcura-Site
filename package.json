@@ -9,7 +9,7 @@
     "test": "npm run test:classroom-entry && npm run test:download-chooser-a11y && npm run test:site-quality && npm run test:deployment-gates",
     "test:download-chooser-a11y": "node tests/download-chooser-a11y-regression.cjs && node tests/pwa-install-entry-regression.cjs",
     "test:classroom-entry": "node tests/classroom-production-entry-regression.cjs",
-    "test:site-quality": "node tests/site-quality-regression.cjs",
+    "test:site-quality": "node tests/site-quality-regression.cjs && node tests/audit-remediation-regression.cjs",
     "test:built-site": "node tests/built-site-regression.cjs",
     "test:deployment-gates": "node tests/deployment-gates-regression.cjs",
     "preview": "vite preview"

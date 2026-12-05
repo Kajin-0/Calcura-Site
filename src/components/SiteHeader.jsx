@@ -14,7 +14,9 @@ const DESKTOP_QUERY = '(min-width: 64.0625rem)';
 
 export default function SiteHeader({ active = '' }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [chooserCloseSignal, setChooserCloseSignal] = useState(0);
   const headerRef = useRef(null);
+  const menuRef = useRef(null);
   const toggleRef = useRef(null);
   const menuId = useId();
 
@@ -25,10 +27,37 @@ export default function SiteHeader({ active = '' }) {
       setMenuOpen(false);
       if (restoreFocus) toggleRef.current?.focus();
     };
+    const menuFocusables = () =>
+      Array.from(
+        menuRef.current?.querySelectorAll('a[href], button:not([disabled])') || [],
+      );
     const onKeyDown = (event) => {
+      if (event.defaultPrevented) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         closeMenu(true);
+        return;
+      }
+      if (event.key !== 'Tab' || window.matchMedia(DESKTOP_QUERY).matches) return;
+      const items = menuFocusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!event.shiftKey && document.activeElement === toggleRef.current) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        toggleRef.current?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        closeMenu(false);
+        const main = document.getElementById('main');
+        const nextFocusable = main?.querySelector(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (nextFocusable instanceof HTMLElement) nextFocusable.focus();
+        else main?.focus();
       }
     };
     const onPointerDown = (event) => {
@@ -56,6 +85,7 @@ export default function SiteHeader({ active = '' }) {
 
         <div
           id={menuId}
+          ref={menuRef}
           className="header-menu"
           data-open={menuOpen ? 'true' : 'false'}
           onClick={(event) => {
@@ -79,7 +109,14 @@ export default function SiteHeader({ active = '' }) {
         </div>
 
         <div className="header-end">
-          <DownloadChooser size="small" variant="primary" shortLabel="Download" align="end" />
+          <DownloadChooser
+            size="small"
+            variant="primary"
+            shortLabel="Download"
+            align="end"
+            onOpen={() => setMenuOpen(false)}
+            closeSignal={chooserCloseSignal}
+          />
           <button
             ref={toggleRef}
             type="button"
@@ -87,7 +124,12 @@ export default function SiteHeader({ active = '' }) {
             aria-expanded={menuOpen}
             aria-controls={menuId}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((value) => !value)}
+            onClick={() =>
+              setMenuOpen((value) => {
+                if (!value) setChooserCloseSignal((count) => count + 1);
+                return !value;
+              })
+            }
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>

@@ -29,7 +29,7 @@ export function AppPreview() {
     <div
       className="hero-visual"
       role="img"
-      aria-label="Illustration of the Calcura app: a Free Play integration by parts problem with its integrand graph, and a Learning Progress summary. Private progress stays on the device unless a student joins a class."
+      aria-label="Illustration of the Calcura app: a Free Play integration by parts problem with its integrand graph, and an illustrative Learning Progress summary. Personal practice can sync to your account and stays private from instructors; authorized instructors see only assigned coursework evidence."
     >
       <div className="phone-shell" aria-hidden="true">
         <div className="phone-camera" />
@@ -83,15 +83,15 @@ export function AppPreview() {
           <span className="floating-icon"><ProgressIcon /></span>
           <div>
             <strong>Learning Progress</strong>
-            <span>Last 7 days</span>
+            <span>Sample · Last 7 days</span>
           </div>
         </div>
         <div className="progress-metrics">
           <div><span>Completion</span><strong>85.6%</strong></div>
-          <div><span>Practice</span><strong>8 days</strong></div>
+          <div><span>Practice</span><strong>5 days</strong></div>
         </div>
         <div className="progress-bar"><span /></div>
-        <small>Private progress stays on the device unless a student joins a class.</small>
+        <small>Illustrative sample. Personal practice syncs to your account and stays private from instructors; teachers see only assigned coursework.</small>
       </div>
     </div>
   );

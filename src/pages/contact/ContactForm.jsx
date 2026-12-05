@@ -6,6 +6,8 @@ export const TOPICS = [
   'General Inquiry',
   'Technical Support',
   'Educator / Classroom',
+  'Billing / Subscription',
+  'Privacy / Account Deletion',
   'Licensing / Partnership',
   'Other',
 ];
