@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Learning and progress information</h2>
-        <p>Learning information includes practice attempts, progress/history, terminal assignment results, performance metadata, and learning-taxonomy metadata. These remote practice and result contracts store metadata rather than generated problem statements, student answer text, or worked solutions.</p>
+        <p>Learning information includes practice attempts, progress/history, terminal assignment results, performance metadata, and learning-taxonomy metadata. Personal practice records store metadata rather than generated problem statements, student answer text, or scratchwork. For assigned Free Play problems, explicitly saved scratchwork may be attached to the submitted result as described below.</p>
       </section>
       <section>
         <h2>Classroom information</h2>
@@ -23,6 +23,11 @@ export default function PrivacyPage() {
         <h2>Assigned Guided step diagnostics</h2>
         <p>Compatible clients may attach minimal evidence to a completed assigned Guided result: step ordinal, an authored instructional role or answer-contract identifier where available, counted submissions, and a correct or surrendered disposition, with schema and generated-model provenance. Older or resumed work may lack this evidence. Authorized Pro instructors can inspect these assigned-work diagnostics; students never need a paid plan.</p>
         <p>This evidence does not include raw answers, LaTeX histories, keystrokes, scratchwork, clipboard contents, device identifiers, detailed interaction timelines, abandoned drafts, or personal-practice steps. Diagnostic rows follow the associated educational result’s deletion lifecycle; archival is not automatic deletion.</p>
+      </section>
+      <section>
+        <h2>Submitted assigned Free Play work</h2>
+        <p>When a student completes or submits an assigned Free Play problem on a compatible client, an immutable snapshot of explicitly saved Free Play scratchwork (expressions, substitutions, text notes, DI charts, piecewise expressions, and structured triangle notes) may be attached to that assignment result. Authorized Pro instructors can view this submitted work read-only within assignment results; students never need a paid plan.</p>
+        <p>Unsaved drafts, personal practice work, bitmap images, keystrokes, and historical assignment results recorded before this capability existed are never collected. Submitted work rows follow the associated educational result’s deletion lifecycle; archival is not automatic deletion.</p>
       </section>
       <section>
         <h2>Billing information</h2>

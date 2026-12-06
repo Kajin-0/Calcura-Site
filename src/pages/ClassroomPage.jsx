@@ -139,7 +139,7 @@ export default function ClassroomPage() {
                 <li>Regenerate, lock, and reorder individual questions.</li>
                 <li>Edit supported mathematical parameters and save exact configured questions.</li>
                 <li>Reuse assignment templates and inspect worked answer keys.</li>
-                <li>Review student-by-skill matrices, validated Guided/Free Play comparisons, and recorded Guided step diagnostics.</li>
+                <li>Review student-by-skill matrices, validated Guided/Free Play comparisons, recorded Guided step diagnostics, and read-only submitted Free Play work.</li>
                 <li>Create instructor-controlled remediation drafts and export gradebook CSV files.</li>
               </ul>
               <a className="button" href={PRO_BILLING_URL}>View Pro billing <Arrow /></a>
@@ -209,7 +209,7 @@ export default function ClassroomPage() {
             </details>
             <details name="classroom-faq">
               <summary>What do comparisons and step diagnostics tell me?<PlusIcon /></summary>
-              <p>They describe recorded assigned work, not learning causality or validated mastery. Individual review signals require at least five comparable terminal observations per mode. Guided step diagnostics report counted submissions and correct or surrendered outcomes where compatible evidence exists. No raw answers, scratchwork, or keystrokes are collected. Export authorized class gradebooks from the analytics view; missing terminal correctness remains unavailable.</p>
+              <p>They describe recorded assigned work, not learning causality or validated mastery. Individual review signals require at least five comparable terminal observations per mode. Guided step diagnostics report counted submissions and correct or surrendered outcomes where compatible evidence exists, without collecting raw answers or keystrokes. For assigned Free Play problems on compatible clients, authorized Pro instructors can also view explicitly saved scratchwork attached to submitted results; unsaved drafts and personal practice remain private. Export authorized class gradebooks from the analytics view; missing terminal correctness remains unavailable.</p>
             </details>
             <details name="classroom-faq">
               <summary>How do I manage or cancel Pro?<PlusIcon /></summary>
@@ -217,7 +217,7 @@ export default function ClassroomPage() {
             </details>
             <details name="classroom-faq">
               <summary>What can teachers see, and where can I get help?<PlusIcon /></summary>
-              <p>Authorized class staff can see assigned-work results and eligible minimal step outcomes. Personal practice, raw answers, and private scratchwork are not instructor analytics. See the <a href="/privacy/">privacy policy</a>, or use <a href="/contact/">Contact</a> for sign-in, join-code, billing, synchronization, access, or deletion help. Never send one-time codes, tokens, card details, or unnecessary student records.</p>
+              <p>Authorized class staff can see assigned-work results, eligible minimal Guided step outcomes, and (on Pro) explicitly saved Free Play work attached to submitted assigned problems. Personal practice and unsaved drafts remain private. See the <a href="/privacy/">privacy policy</a>, or use <a href="/contact/">Contact</a> for sign-in, join-code, billing, synchronization, access, or deletion help. Never send one-time codes, tokens, card details, or unnecessary student records.</p>
             </details>
             <details name="classroom-faq">
               <summary>Can a school or university purchase online?<PlusIcon /></summary>
