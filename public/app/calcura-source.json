@@ -1,6 +1,6 @@
 {
   "repository": "Kajin-0/Calcura",
-  "commit": "7a290ed560d925ecd058f62b13e434f45080bce9",
+  "commit": "471757153fd0bf6a4fb4f5d7c8a5a12d2035479f",
   "target": "web",
   "classroomAssignmentsEnabled": true,
   "appearance": "day-auto-night",
@@ -9,8 +9,8 @@
     "sourceSha256": "fb301833feb469490f19c360cb25ba39f74c910112e05686c299d6835c6b4aa1",
     "chunks": [
       {
-        "file": "assets/index-DQp1pRi2.js",
-        "sha256": "155d9ce03b50ab41eec5932ceae6a1f8e03732add404f6fbdefb1ea041db357a"
+        "file": "assets/index-DM-JAWVj.js",
+        "sha256": "7a8f399cb1c29a28f5cd1ed83026f1b0269e1158a6af18a616f53959dbcfeb0b"
       }
     ]
   }
