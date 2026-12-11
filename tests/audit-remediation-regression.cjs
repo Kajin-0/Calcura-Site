@@ -175,4 +175,17 @@ check(
   'AUD-024: Classroom .tools-grid must span an odd final card across the full row to prevent an orphan cell'
 );
 
+
+// Only terminal contact states have a focusable status. A frame callback can
+// run before React commits the state, especially on a busy mobile browser.
+const contactFormSrc = read('src/pages/contact/ContactForm.jsx');
+check(
+  /useEffect\(\(\) => \{\s*if \(status === 'success' \|\| status === 'error'\) statusRef\.current\?\.focus\(\);\s*\}, \[status\]\)/.test(contactFormSrc),
+  'Contact must focus the committed success or error status'
+);
+check(
+  contactFormSrc.includes("tabIndex={status === 'success' || status === 'error' ? -1 : undefined}"),
+  'Only terminal form states should receive programmatic focus'
+);
+
 console.log(`audit-remediation-regression passed (${checks} assertions)`);
