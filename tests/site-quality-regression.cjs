@@ -59,6 +59,15 @@ for (const [fg, bg] of AA_PAIRS) {
   check(tokens[fg] && tokens[bg], `Token --${fg} and --${bg} must exist`);
   check(contrast(fg, bg) >= 4.5, `--${fg} on --${bg} must be at least 4.5:1 (got ${contrast(fg, bg).toFixed(2)})`);
 }
+// The small superscript and keyboard labels use the preview's local palette.
+const previews = css['app-previews.css'];
+const exponent = previews.match(/\.app-guided \.app-sup\s*\{\s*color:\s*(#[0-9a-f]{6})/i)?.[1];
+const tabToken = previews.match(/\.app-segmented span\s*\{[^}]*color:\s*var\((--a-\d)\)/)?.[1];
+const slate = previews.match(/:is\(\.app-guided, \.app-graph, \.app-progress-screen\)\s*\{([^}]+)\}/)?.[1] || '';
+const palette = Object.fromEntries([...slate.matchAll(/(--a-[\w-]+):\s*(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
+for (const [name, ink, paper] of [['Guided exponent', exponent, '#ffffff'], ['Inactive keyboard tabs', palette[tabToken], palette['--a-sunken']]]) {
+  check(ink && paper && (luminance(paper)+0.05)/(luminance(ink)+0.05) >= 4.5, name + ' must clear 4.5:1 contrast');
+}
 // Plain --accent on --accent-soft is 4.47:1. Any chip on that tint must use --accent-strong.
 for (const [file, source] of Object.entries(css)) {
   for (const rule of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {

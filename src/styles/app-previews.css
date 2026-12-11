@@ -381,7 +381,7 @@
   min-width: 0;
   height: 36px;
   border-radius: 10px;
-  color: var(--a-3);
+  color: var(--a-2);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -983,7 +983,7 @@
 }
 
 .app-guided .app-sup {
-  color: #3b82f6;
+  color: #2563eb;
 }
 
 .app-guided .app-instruction {
