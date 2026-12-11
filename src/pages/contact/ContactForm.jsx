@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mjykvaky';
 
@@ -17,10 +17,13 @@ export default function ContactForm() {
   const [statusMessage, setStatusMessage] = useState('');
   const statusRef = useRef(null);
 
+  useEffect(() => {
+    if (status === 'success' || status === 'error') statusRef.current?.focus();
+  }, [status]);
+
   const announceStatus = (nextStatus, message) => {
     setStatus(nextStatus);
     setStatusMessage(message);
-    window.requestAnimationFrame(() => statusRef.current?.focus());
   };
 
   const handleSubmit = async (event) => {
