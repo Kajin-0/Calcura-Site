@@ -31,16 +31,19 @@ async function review(browser, width, height) {
       await page.locator('.menu-toggle:focus').waitFor();
     }
 
-    const image = page.locator('.device img');
+    const image = page.locator('.device img:not([aria-hidden])');
     const dots = page.locator('.example-steps button');
     assert.equal(await dots.count(), 5);
-    assert.equal(await page.getByRole('button', { name: 'Play Guided example' }).count(), 1);
+    assert.equal(await page.locator('.example button').count(), 5);
+    const waitForStep = i => page.locator('.device img[alt^="Step ' + i + ' of"]').waitFor();
+    assert.match(await page.locator('#guided-help').textContent(), /Autoplay off/);
     for (let i = 1; i <= 5; i++) {
       const dot = page.getByRole('button', { name: 'Show step ' + i + ' of 5' });
       const box = await dot.boundingBox();
       assert.ok(box.height >= 44 && box.width >= (width < 600 ? 44 : 36));
       if (width < 600) await dot.tap();
       else await dot.click();
+      await waitForStep(i);
       await image.evaluate(img => img.decode());
       assert.equal(await image.getAttribute('src'), '/practice/guided-' + i + '.webp');
       assert.ok((await image.getAttribute('alt')).startsWith('Step ' + i + ' of 5.'));
@@ -49,14 +52,19 @@ async function review(browser, width, height) {
     }
     assert.match(await image.getAttribute('alt'), /plus C/);
     await dots.last().press('ArrowLeft');
+    await waitForStep(4);
     assert.match(await image.getAttribute('alt'), /^Step 4/);
     await dots.nth(3).press('Home');
+    await waitForStep(1);
     assert.equal(await dots.first().evaluate(el => el === document.activeElement), true);
     await page.keyboard.press('ArrowLeft');
+    await waitForStep(5);
     assert.match(await image.getAttribute('alt'), /plus C/);
     await dots.nth(1).press('Enter');
+    await waitForStep(2);
     assert.match(await image.getAttribute('alt'), /^Step 2/);
     await dots.nth(2).press('Space');
+    await waitForStep(3);
     assert.match(await image.getAttribute('alt'), /^Step 3/);
     assert.equal(await page.locator('.device').getAttribute('aria-live'), 'polite');
 
@@ -109,36 +117,37 @@ async function reviewRotation(browser) {
       if (request.url().includes('/practice/guided-')) requested.push(request.url().split('/').pop());
     });
     await page.goto(origin);
-    const image = page.locator('.device img');
-    const pause = page.getByRole('button', { name: 'Pause Guided example' });
-    const play = page.getByRole('button', { name: 'Play Guided example' });
+    const image = page.locator('.device img:not([aria-hidden])');
+    const current = page.locator('.example-steps [aria-current]');
+    const manual = page.locator('.device[aria-live="polite"]');
+    const automatic = page.locator('.device[aria-live="off"]');
     const box = await image.boundingBox();
     const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     async function stepAfter(ms, expected) {
       await settle();
       await page.clock.fastForward(ms);
       await settle();
+      await page.locator('.device img[alt^="Step ' + expected + ' of"]').waitFor({ timeout: 2000 });
       assert.equal(await image.getAttribute('src'), '/practice/guided-' + expected + '.webp');
       await image.evaluate(img => img.decode());
       assert.equal(await page.locator('.example-steps [aria-current]').getAttribute('aria-label'), 'Show step ' + expected + ' of 5');
     }
 
-    await pause.waitFor();
-    assert.equal(await page.locator('.device').getAttribute('aria-live'), 'off');
+    await automatic.waitFor();
+    assert.match(await page.locator('#guided-help').textContent(), /including the current step, to stop autoplay/);
+    assert.equal(await current.getAttribute('title'), 'Stop autoplay');
     await stepAfter(3000, 1);
     assert.deepEqual(requested, ['guided-1.webp']);
-    for (const n of [2, 3, 4, 5, 1]) {
-      await stepAfter(6600, n);
+    await image.hover();
+    for (const n of [2, 3, 4, 5, 1, 2]) {
+      await stepAfter(4100, n);
       assert.deepEqual(await image.boundingBox(), box, 'the phone stays still throughout the example');
     }
-    await image.hover();
-    await stepAfter(14000, 1);
     await page.mouse.move(1, 1);
-    await stepAfter(6600, 2);
     await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await stepAfter(14000, 2);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await stepAfter(6600, 3);
+    await stepAfter(4100, 3);
     await page.evaluate(() => {
       Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       document.dispatchEvent(new Event('visibilitychange'));
@@ -148,25 +157,23 @@ async function reviewRotation(browser) {
       delete document.hidden;
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    await stepAfter(6600, 4);
+    await stepAfter(4100, 4);
 
-    await pause.click();
+    await current.click();
+    await manual.waitFor();
     await page.mouse.move(1, 1);
     await stepAfter(14000, 4);
-    await play.click();
-    await stepAfter(6600, 5);
-    await page.keyboard.press('Tab');
-    await play.waitFor();
-    await stepAfter(14000, 5);
-    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Show step 1 of 5' }).press('Enter');
+    await stepAfter(0, 1);
     await stepAfter(14000, 1);
-    await play.press('Space');
-    await stepAfter(6600, 2);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await play.waitFor();
-    await stepAfter(14000, 2);
+
     await page.reload();
-    await play.waitFor();
+    await automatic.waitFor();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await manual.waitFor();
+    await stepAfter(14000, 1);
+    await page.reload();
+    await manual.waitFor();
     await stepAfter(14000, 1);
     console.log('Guided rotation, stable geometry, interaction, visibility and reduced motion passed');
   } finally {

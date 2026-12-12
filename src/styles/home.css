@@ -99,6 +99,8 @@
 
 .device {
   --rim: #23242a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   width: min(100%, clamp(17rem, 35vh, 21.25rem));
   padding: 7px;
@@ -131,13 +133,17 @@
 }
 
 .device img {
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
   border-radius: calc(2.4rem - 9px);
   background-color: #fafafa;
 }
 
-.example-controls,
+.device img[aria-hidden] {
+  opacity: 0;
+}
+
 .example-steps {
   display: flex;
   align-items: center;
@@ -152,7 +158,6 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--ink-2);
 }
 
 .example-steps button::after {
@@ -169,9 +174,6 @@
 }
 
 @media (hover: hover) {
-  .example-controls button:hover {
-    color: var(--accent-strong);
-  }
   .example-steps button:hover::after {
     background: var(--accent-strong);
   }

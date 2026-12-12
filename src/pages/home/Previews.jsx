@@ -9,20 +9,23 @@ const STEPS = [
   'Substitute back to get two fifths times sine of 5t, plus C.',
 ];
 
-const READING_TIME = 6500;
+const READING_TIME = 3700;
 
 export function AppPreview() {
   const example = useRef(null);
   const image = useRef(null);
+  const incoming = useRef(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
-  const [held, setHeld] = useState(false);
-  const step = index + 1;
+  const [pending, setPending] = useState(null);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pause = () => setPlaying(false);
+    const pause = () => {
+      setPlaying(false);
+      setPending(null);
+    };
     setPlaying(!motion.matches);
     motion.addEventListener('change', pause);
 
@@ -42,12 +45,12 @@ export function AppPreview() {
   }, []);
 
   useEffect(() => {
-    if (!playing || !inView || held) return;
+    if (!playing || !inView || pending !== null) return;
     // Give each step its full reading time, even on a slow connection.
     const img = image.current;
     let timer;
     const start = () => {
-      timer = window.setTimeout(() => setIndex((index + 1) % STEPS.length), READING_TIME);
+      timer = window.setTimeout(() => setPending((index + 1) % STEPS.length), READING_TIME);
     };
     if (img.complete && img.naturalWidth) start();
     else img.addEventListener('load', start, { once: true });
@@ -55,11 +58,39 @@ export function AppPreview() {
       window.clearTimeout(timer);
       img.removeEventListener('load', start);
     };
-  }, [index, playing, inView, held]);
+  }, [index, playing, inView, pending]);
+
+  useEffect(() => {
+    if (pending === null || (playing && !inView)) return;
+    // Decode the actual next screen, then fade it over an opaque current
+    // screen. Its key keeps the same decoded node in place after the fade.
+    const img = incoming.current;
+    let cancelled = false;
+    let fade;
+    const show = () => {
+      if (cancelled) return;
+      setIndex(pending);
+      setPending(null);
+    };
+    img.decode().then(() => {
+      if (cancelled) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return show();
+      fade = img.animate({ opacity: [0, 1] }, {
+        duration: 300, easing: 'ease-in-out', fill: 'forwards',
+      });
+      fade.onfinish = show;
+    }, () => {
+      if (!cancelled) setPending(null);
+    });
+    return () => {
+      cancelled = true;
+      fade?.cancel();
+    };
+  }, [index, pending, playing, inView]);
 
   function select(next) {
     setPlaying(false);
-    setIndex(next);
+    setPending(next === index ? null : next);
   }
 
   function navigate(event, current) {
@@ -81,42 +112,36 @@ export function AppPreview() {
       className="example"
       aria-label="Guided example in Calcura"
       ref={example}
-      onPointerEnter={() => setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onPointerCancel={() => setHeld(false)}
       onFocus={event => {
-        if (event.target.matches(':focus-visible')) setPlaying(false);
+        if (event.target.matches(':focus-visible') && playing) select(index);
       }}
     >
       <div className="device" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
-        <img
-          ref={image}
-          src={`/practice/guided-${step}.webp`}
-          width="780"
-          height="1560"
-          fetchPriority={index === 0 ? 'high' : 'auto'}
-          alt={`Step ${step} of ${STEPS.length}. ${STEPS[index]}`}
-        />
+        {[index, pending].map(i => i !== null && (
+          <img
+            key={i}
+            ref={i === index ? image : incoming}
+            src={`/practice/guided-${i + 1}.webp`}
+            width="780"
+            height="1560"
+            fetchPriority={i === 0 && i === index ? 'high' : 'auto'}
+            aria-hidden={i !== index || undefined}
+            alt={i === index ? `Step ${i + 1} of ${STEPS.length}. ${STEPS[i]}` : ''}
+          />
+        ))}
       </div>
       <figcaption className="example-controls">
-        <button
-          type="button"
-          aria-label={playing ? 'Pause Guided example' : 'Play Guided example'}
-          onClick={() => {
-            setHeld(false);
-            setPlaying(!playing);
-          }}
-        >
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            {playing ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M4 1.5 14 8 4 14.5z" />}
-          </svg>
-        </button>
+        <span className="sr-only" id="guided-help">
+          {playing ? 'Choose any dot, including the current step, to stop autoplay.' : 'Autoplay off. Choose a step to view it.'}
+        </span>
         <div className="example-steps">
           {STEPS.map((description, i) => (
             <button
               key={description}
               type="button"
               aria-label={`Show step ${i + 1} of ${STEPS.length}`}
+              aria-describedby="guided-help"
+              title={playing ? (i === index ? 'Stop autoplay' : `Show step ${i + 1} and stop autoplay`) : `Show step ${i + 1}`}
               aria-current={index === i ? 'step' : undefined}
               onClick={() => select(i)}
               onKeyDown={event => navigate(event, i)}

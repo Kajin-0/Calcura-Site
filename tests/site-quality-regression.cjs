@@ -293,9 +293,11 @@ for (const [key, html] of Object.entries(rendered)) {
     check(attr(shot, 'width') === '780' && attr(shot, 'height') === '1560', 'home: reserve capture dimensions');
     check(/Step 1 of 5.*cosine.*5t/.test(attr(shot, 'alt')), 'home: describe the exercise and the current step');
     check(example.includes('aria-live="polite"') && example.includes('aria-atomic="true"'), 'home: announce example changes');
-    check(example.includes('aria-label="Play Guided example"'), 'home: manual play available before motion preference is known');
+    check((example.match(/<button\b/g) || []).length === 5, 'home: only the five step controls are visible');
+    check(example.includes('id="guided-help"') && /Autoplay off/.test(example), 'home: explain manual control before motion preference is known');
     const dots = [...example.matchAll(/<button\b[^>]*aria-label="Show step (\d+) of 5"[^>]*>/g)];
     check(dots.map(dot => dot[1]).join('') === '12345', 'home: one direct choice per step, in order');
+    check(dots.every(([button]) => attr(button, 'aria-describedby') === 'guided-help'), 'home: each step describes autoplay behavior');
     check(dots.every(([button], i) => i === 0 ? attr(button, 'aria-current') === 'step' : !attr(button, 'aria-current')), 'home: only the initial step is current');
     check(!/aria-label="(Previous|Next) step"/.test(example), 'home: no duplicate navigation');
     check(!/guided-[2-5]\.webp/.test(html), 'home: subsequent steps load on demand');
