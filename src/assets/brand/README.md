@@ -30,5 +30,16 @@ smart subsampling and effort 6. Keep the descriptions in
 `src/pages/home/Previews.jsx` in sync when replacing the example.
 
 The four product tour illustrations are the site's existing HTML and SVG
-examples. Progress is a labelled synthetic sample. The teacher screenshot
-remains the original demonstration workspace in `public/classroom-demonstration.png`.
+examples. Progress is a labelled synthetic sample.
+
+## Classroom screenshots
+
+The dashboard pictures show the real Teacher Free workspace at
+`Kajin-0/Calcura-Classroom` revision `5994919aea36e61728a4870bd71b0116d7333805`.
+The local production build used an intercepted synthetic session, two sample
+classes, two published assignments and two drafts. No live account or student
+data was used. Capture `/app` after fonts load in Chromium with reduced motion,
+en-US, UTC and a fixed clock on 12 December 2026. Desktop is 1200 × 810 at 1×
+and phone is 390 × 740 at 2×. Encode both screenshots as lossless WebP. Keep
+the full desktop PNG for the zoom link and rerender the Classroom sharing
+card from `brand/og-card.html?card=classroom` at 1200 × 630.

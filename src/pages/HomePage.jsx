@@ -1,3 +1,4 @@
+import ClassroomScreenshot from '../components/ClassroomScreenshot.jsx';
 import DownloadChooser from '../components/DownloadChooser.jsx';
 import { Arrow, BookIcon, GraphIcon, ProgressIcon, StepsIcon } from '../components/Icons.jsx';
 import PageShell from '../components/PageShell.jsx';
@@ -99,7 +100,7 @@ export default function HomePage() {
               <a className="button button-ghost-light" href="/classroom/">Explore Classroom</a>
             </div>
           </div>
-          <img src="/classroom-demonstration.png" width="1200" height="750" loading="lazy" alt="Teacher Free dashboard showing a sample class and assignment results." />
+          <ClassroomScreenshot lazy />
         </div>
       </section>
 

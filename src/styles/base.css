@@ -74,6 +74,14 @@ svg {
   max-width: 100%;
 }
 
+.dashboard-preview,
+.dashboard-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
 button,
 input,
 select,

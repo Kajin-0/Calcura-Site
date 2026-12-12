@@ -1,3 +1,4 @@
+import ClassroomScreenshot from '../components/ClassroomScreenshot.jsx';
 import { Arrow, Check, PlusIcon } from '../components/Icons.jsx';
 import PageShell from '../components/PageShell.jsx';
 import { PRO_BILLING_URL, TEACHER_SIGN_IN_URL, TEACHER_SIGN_UP_URL, WEB_APP_URL } from '../site/links.js';
@@ -74,7 +75,7 @@ export default function ClassroomPage() {
           </div>
           <figure className="workspace-authentic">
             <a href="/classroom-demonstration.png" aria-label="Open the full-size Teacher Free dashboard screenshot">
-              <img src="/classroom-demonstration.png" width="1200" height="750" alt="Teacher Free dashboard with a sample class and recorded results for a mixed assignment." fetchPriority="high" />
+              <ClassroomScreenshot />
             </a>
             <figcaption>Teacher Free dashboard with sample coursework</figcaption>
           </figure>

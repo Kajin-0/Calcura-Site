@@ -276,6 +276,14 @@ for (const [key, html] of Object.entries(rendered)) {
   // role="img" containers must carry a label.
   for (const tag of html.matchAll(/<[a-z0-9]+\b[^>]*\srole="img"[^>]*>/g)) check(attr(tag[0], 'aria-label'), `${label}: role="img" needs aria-label`);
 
+  if (key === 'home' || key === 'classroom') {
+    const picture = element(html, 'picture', 'class="dashboard-preview"');
+    check(picture.includes('/classroom-demonstration-mobile.webp') && picture.includes('/classroom-demonstration.webp'), `${key}: use the phone and desktop Classroom captures`);
+    const img = picture.match(/<img\b[^>]*>/)?.[0] || '';
+    check(attr(img, 'loading') === (key === 'home' ? 'lazy' : 'eager'), `${key}: only load the hero dashboard eagerly`);
+    check(/sample/.test(attr(img, 'alt')), `${key}: identify example coursework`);
+  }
+
   // The example uses real screenshots. Describe the math, reserve its full
   // space, and keep the other four steps off the initial request path.
   if (key === 'home') {
@@ -285,8 +293,11 @@ for (const [key, html] of Object.entries(rendered)) {
     check(attr(shot, 'width') === '780' && attr(shot, 'height') === '1560', 'home: reserve capture dimensions');
     check(/Step 1 of 5.*cosine.*5t/.test(attr(shot, 'alt')), 'home: describe the exercise and the current step');
     check(example.includes('aria-live="polite"') && example.includes('aria-atomic="true"'), 'home: announce example changes');
-    check(/<button\b[^>]*aria-label="Previous step"[^>]*aria-disabled="true"/.test(example), 'home: start boundary');
-    check(/<button\b[^>]*aria-label="Next step"[^>]*aria-disabled="false"/.test(example), 'home: next example step available');
+    check(example.includes('aria-label="Play Guided example"'), 'home: manual play available before motion preference is known');
+    const dots = [...example.matchAll(/<button\b[^>]*aria-label="Show step (\d+) of 5"[^>]*>/g)];
+    check(dots.map(dot => dot[1]).join('') === '12345', 'home: one direct choice per step, in order');
+    check(dots.every(([button], i) => i === 0 ? attr(button, 'aria-current') === 'step' : !attr(button, 'aria-current')), 'home: only the initial step is current');
+    check(!/aria-label="(Previous|Next) step"/.test(example), 'home: no duplicate navigation');
     check(!/guided-[2-5]\.webp/.test(html), 'home: subsequent steps load on demand');
     for (let i = 1; i <= 5; i++) {
       const bytes = fs.readFileSync(path.join(root, 'public/practice', 'guided-' + i + '.webp'));
@@ -360,6 +371,10 @@ function pngSize(file) {
   const buffer = fs.readFileSync(path.join(root, file));
   check(buffer.subarray(1, 4).toString('ascii') === 'PNG', `${file} must be a PNG`);
   return [buffer.readUInt32BE(16), buffer.readUInt32BE(20)];
+}
+for (const name of ['classroom-demonstration.webp', 'classroom-demonstration-mobile.webp']) {
+  const bytes = fs.readFileSync(path.join(root, 'public', name));
+  check(bytes.toString('ascii', 8, 12) === 'WEBP' && bytes.length < 64 * 1024, name + ': small responsive capture');
 }
 check(JSON.stringify(pngSize('public/og-home.png')) === '[1200,630]', 'og-home.png must be 1200x630');
 check(JSON.stringify(pngSize('public/og-classroom.png')) === '[1200,630]', 'og-classroom.png must be 1200x630');
