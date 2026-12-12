@@ -22,11 +22,17 @@ const PAGES = [
 const EMPTY_ROOT = '<div id="root"></div>';
 
 const assets = await readdir(path.join(dist, 'assets'));
-// Only the Latin Inter file is on the critical path (all body copy); everything else loads lazily.
-const interLatin = assets.find((name) => /^inter-latin-wght-normal-.+\.woff2$/.test(name));
-if (!interLatin) throw new Error('Expected a built Inter Latin variable font in dist/assets');
-const preloadLink = (prefix) =>
-  `<link rel="preload" href="${prefix}assets/${interLatin}" as="font" type="font/woff2" crossorigin />`;
+// Load only the visible Latin faces up front. Italic is part of the two
+// product headlines. All other subsets stay on demand via unicode-range.
+function preloadLinks(prefix, key) {
+  const faces = ['inter-latin-wght-normal', 'stix-two-text-latin-500-normal'];
+  if (key === 'home' || key === 'classroom') faces.push('stix-two-text-latin-500-italic');
+  return faces.map((face) => {
+    const file = assets.find((name) => name.startsWith(face + '-') && name.endsWith('.woff2'));
+    if (!file) throw new Error(`Missing built font for ${face}`);
+    return `<link rel="preload" href="${prefix}assets/${file}" as="font" type="font/woff2" crossorigin />`;
+  }).join('\n    ');
+}
 
 for (const page of PAGES) {
   const target = path.join(dist, page.file);
@@ -47,7 +53,7 @@ for (const page of PAGES) {
   const markup = render(page.key);
   // Function replacers: rendered copy contains "$" (prices) which String.replace would treat specially.
   html = html.replace(EMPTY_ROOT, () => `<div id="root">${markup}</div>`);
-  html = html.replace('</head>', () => `    ${preloadLink(prefix)}\n  </head>`);
+  html = html.replace('</head>', () => `    ${preloadLinks(prefix, page.key)}\n  </head>`);
 
   await writeFile(target, html);
   console.log(`prerendered ${page.file} (${markup.length.toLocaleString('en-US')} bytes of markup)`);

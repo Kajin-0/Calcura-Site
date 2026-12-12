@@ -19,7 +19,7 @@ export default function SiteFooter() {
         <nav className="footer-column" aria-labelledby="footer-teachers">
           <h2 id="footer-teachers">Educators</h2>
           <a href="/classroom/">Classroom</a>
-          <a href="/classroom/#pricing">Tiers</a>
+          <a href="/classroom/#pricing">Pricing</a>
           <a href={TEACHER_SIGN_IN_URL}>Teacher access</a>
         </nav>
 

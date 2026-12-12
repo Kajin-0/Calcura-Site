@@ -298,7 +298,7 @@ export function GraphPreview() {
             <div className="app-plot-box">
               <GraphPlot />
             </div>
-            <p className="app-caption">Drag to pan. Pinch or scroll to zoom.</p>
+            <p className="app-caption">In the app, drag to pan or pinch to zoom.</p>
           </div>
         </div>
       </div>
@@ -423,7 +423,7 @@ const RANGES = ['7 Days', '30 Days', '90 Days', 'All Time'];
 const GLANCE = [
   ['Completion rate', '85.6%'],
   ['Solved on first attempt', '10.5%'],
-  ['Practice days', '5'],
+  ['Practice days', '5 days'],
   ['Total', '153'],
 ];
 const OUTCOMES = [
@@ -452,7 +452,7 @@ export function ProgressPreview() {
         aria-label="Illustration of the Calcura Learning Progress report with illustrative sample data: completion rate, first-attempt success, practice days, outcomes, and a comparison with the previous period. Personal practice can sync to your account and stays private from instructors; authorized instructors access only assigned coursework evidence."
       >
         <div className="app-screen-inner" aria-hidden="true">
-          <DialogHeader title="Learning Progress" subtitle="Illustrative sample · Syncs to your account; private from instructors." />
+          <DialogHeader title="Learning Progress" subtitle="Illustrative sample · Last 7 days" />
           <div className="app-progress-body">
             <Segmented labels={RANGES} active={0} className="app-ranges" />
 

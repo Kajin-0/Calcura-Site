@@ -29,6 +29,11 @@ export function useDownloadChooserLifecycle({ open, setOpen, rootRef, triggerRef
     const panel = rootRef.current?.querySelector('[role="dialog"]');
     const focusables = () => Array.from(panel?.querySelectorAll(FOCUSABLE_SELECTOR) || []);
     const first = panel?.querySelector('.download-chooser-option') || focusables()[0];
+    // Focusing only the first option can leave the Android link offscreen.
+    // Move the page just enough to show the entire non-sticky popover.
+    if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
+      panel.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
     first?.focus();
 
     const handleKeyDown = (event) => {

@@ -117,7 +117,7 @@ export default function ContactForm() {
 
       <div className="contact-submit-row">
         <button className="button contact-submit" type="submit" disabled={isSubmitting}>
-          <span>{isSubmitting ? 'Sending…' : 'Send Inquiry'}</span>
+          <span>{isSubmitting ? 'Sending…' : 'Send message'}</span>
         </button>
         <p className="contact-privacy-note">Your details are submitted so Calcura can respond to your inquiry.</p>
       </div>

@@ -1,62 +1,71 @@
 import DownloadChooser from '../components/DownloadChooser.jsx';
-import {
-  Arrow,
-  BookIcon,
-  CalcuraIntegralMark,
-  Check,
-  GraphIcon,
-  ProgressIcon,
-  ShuffleIcon,
-  StepsIcon,
-} from '../components/Icons.jsx';
+import { Arrow, BookIcon, GraphIcon, ProgressIcon, StepsIcon } from '../components/Icons.jsx';
 import PageShell from '../components/PageShell.jsx';
 import { TEACHER_SIGN_IN_URL, WEB_APP_URL } from '../site/links.js';
 import { GraphPreview, GuidedPreview, ProgressPreview, ReferencePreview } from './home/AppScreens.jsx';
 import { AppPreview } from './home/Previews.jsx';
 
-const CAPABILITIES = [
-  { Icon: StepsIcon, title: 'Guided', detail: 'step-by-step practice' },
-  { Icon: ShuffleIcon, title: 'Free Play', detail: 'generated integral variety' },
-  { Icon: GraphIcon, title: 'Graphs', detail: 'visual intuition on demand' },
-  { Icon: ProgressIcon, title: 'Progress', detail: 'private learning analytics' },
-];
-
 const FEATURES = [
   {
+    id: 'graphing',
+    title: 'Graphs',
+    body: 'Pan and zoom the graph in Free Play to see how the function behaves.',
+    Icon: GraphIcon,
+    Preview: GraphPreview,
+  },
+  {
     id: 'guided',
-    tag: 'Guided Mode',
+    title: 'Guided',
+    body: 'Choose a level. Work through the integral one step at a time with hints along the way.',
     Icon: StepsIcon,
-    title: 'Learn the technique step by step.',
-    body: 'Guided Mode breaks a solution into explicit mathematical decisions. Students practice the structure of a method instead of memorizing a completed solution.',
     Preview: GuidedPreview,
   },
   {
-    id: 'graphing',
-    tag: 'Interactive graphing',
-    Icon: GraphIcon,
-    title: 'See what the integrand is doing.',
-    body: 'Open an integrand graph from the problem workspace, then pan and zoom without leaving the practice flow.',
-    Preview: GraphPreview,
-    reverse: true,
-  },
-  {
     id: 'reference',
-    tag: 'Reference toolkit',
+    title: 'Reference',
+    body: 'Look up an identity or check the unit circle without leaving your problem.',
     Icon: BookIcon,
-    title: 'Keep the right reference close.',
-    body: 'Use built-in identities and definitions when needed. The goal is to reduce context switching without turning practice into answer lookup.',
     Preview: ReferencePreview,
   },
   {
     id: 'progress',
-    tag: 'Learning Progress',
+    title: 'Progress',
+    body: 'See how often you practice and what you solve on the first try. Personal practice stays private from teachers.',
     Icon: ProgressIcon,
-    title: 'Track improvement with real practice signals.',
-    body: 'Completion rate alone is not enough. Calcura also tracks first-attempt success, answer reveals, attempts, time, practice consistency, and skill-level evidence.',
     Preview: ProgressPreview,
-    reverse: true,
   },
 ];
+
+function FeatureTour() {
+  return (
+    <section className="section features" id="features" aria-labelledby="features-title">
+      <div className="shell tour">
+        <div className="tour-copy">
+          <h2 id="features-title">Inside Calcura</h2>
+          <div className="tour-list" role="group" aria-label="App previews">
+            {FEATURES.map(({ id, title, Icon, body, Preview }, index) => (
+              <div className="tour-item" key={id}>
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="preview"
+                  id={`preview-${id}`}
+                  defaultChecked={index === 0}
+                  aria-describedby={`description-${id}`}
+                />
+                <label htmlFor={`preview-${id}`}><Icon />{title}<Arrow /></label>
+                <div className="tour-example">
+                  <p id={`description-${id}`}>{body}</p>
+                  <div className="feature-stage"><Preview /></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -64,127 +73,43 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow">Free calculus practice</div>
-            <h1 id="hero-title">
-              Practice integrals.
-              <br />
-              <span>Understand every step.</span>
-            </h1>
+            <h1 id="hero-title">Practice integrals.<br /><em>Step by step.</em></h1>
             <p className="hero-lead">
-              Calcura is a free calculus practice app built around guided problem solving, varied integral practice,
-              interactive graphs, and private learning progress.
+              Calcura is a free calculus app. Get hints and feedback in Guided, or solve on your own in Free Play.
             </p>
             <div className="hero-actions">
-              <DownloadChooser variant="primary" align="start" />
-              <a className="button button-secondary" href={WEB_APP_URL}>Login to Calcura</a>
+              <a className="button" href={WEB_APP_URL}>Start practicing <Arrow /></a>
+              <a className="text-link" href="/classroom/">Explore Calcura Classroom <Arrow /></a>
             </div>
-            <a className="hero-classroom-link text-link" href="/classroom/">Explore Calcura Classroom<Arrow /></a>
-            <ul className="hero-notes">
-              <li><Check /> Free for students</li>
-              <li><Check /> Offline-first</li>
-              <li><Check /> Simple email sign-in</li>
-            </ul>
           </div>
           <AppPreview />
         </div>
       </section>
 
-      <section className="capabilities" aria-label="What Calcura includes">
-        <ul className="shell capability-grid">
-          {CAPABILITIES.map(({ Icon, title, detail }) => (
-            <li key={title}>
-              <span className="capability-icon"><Icon /></span>
-              <span className="capability-text">
-                <strong>{title}</strong>
-                <span>{detail}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <FeatureTour />
 
-      <section className="section features" id="features" aria-labelledby="features-title">
-        <div className="shell">
-          <div className="section-heading centered">
-            <div className="eyebrow">Built for active practice</div>
-            <h2 id="features-title">Everything needed to work the problem, not just look up the answer.</h2>
-            <p>
-              Calcura keeps the learning loop focused: recognize the technique, do the mathematics, check the result,
-              and understand what to practice next.
-            </p>
-          </div>
-
-          <div className="feature-list">
-            {FEATURES.map(({ id, tag, Icon, title, body, Preview, reverse }) => (
-              <article key={id} className={`feature-row${reverse ? ' reverse' : ''}`}>
-                <div className="feature-copy">
-                  <div className="feature-tag"><Icon /> {tag}</div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-                <div className="feature-stage">
-                  <Preview />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="free-section" id="free" aria-labelledby="free-title">
-        <div className="shell free-layout">
-          <div>
-            <div className="eyebrow">The student app stays free</div>
-            <h2 id="free-title">Calcura is free.</h2>
-          </div>
-          <div className="free-copy">
-            <p>
-              Students can use Calcura independently without buying a subscription or joining an institution.
-              Teachers can start with free Classroom tools and upgrade to Pro for problem-level assignment controls.
-            </p>
-            <ul className="free-points">
-              <li><Check /> Personal practice remains free</li>
-              <li><Check /> Paid upgrades support teacher tools, not student access</li>
-              <li><Check /> Leaving a class never removes the free student app</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section classroom-promo" aria-labelledby="classroom-promo-title">
-        <div className="shell">
-          <div className="promo-panel">
-            <div className="promo-copy">
-              <div className="eyebrow">Calcura Classroom</div>
-              <h2 id="classroom-promo-title">Instructor tools now have their own space.</h2>
-              <p>
-                Create classes, publish assignments, and see student progress in the live teacher workspace.
-                Explore Teacher, Pro, and the organizational roadmap on the Classroom page.
-              </p>
-            </div>
+      <section className="classroom-promo" aria-labelledby="classroom-promo-title">
+        <div className="shell promo-inner">
+          <div className="promo-copy">
+            <p className="eyebrow">For teachers and tutors</p>
+            <h2 id="classroom-promo-title">Calcura Classroom</h2>
+            <p>Assign practice and see how your students are doing. Start with a free teacher account.</p>
             <div className="promo-actions">
               <a className="button button-white" href={TEACHER_SIGN_IN_URL}>Teacher access</a>
               <a className="button button-ghost-light" href="/classroom/">Explore Classroom</a>
             </div>
           </div>
+          <img src="/classroom-demonstration.png" width="1200" height="750" loading="lazy" alt="Teacher Free dashboard showing a sample class and assignment results." />
         </div>
       </section>
 
-      <section className="download-section" id="download" aria-labelledby="download-title">
+      <section className="section free-section" id="free" aria-labelledby="free-title">
         <div className="shell">
-          <div className="download-panel">
-            <div className="download-mark" aria-hidden="true">
-              <span className="brand-mark"><CalcuraIntegralMark weight={16} /></span>
-            </div>
-            <div className="download-copy">
-              <div className="eyebrow">Calcura for students</div>
-              <h2 id="download-title">Practice first. Paywalls never.</h2>
-              <p>Free calculus practice on desktop, phone, and tablet.</p>
-            </div>
-            <div className="download-actions">
-              <DownloadChooser variant="primary" align="end" />
-              <a className="button button-secondary" href={WEB_APP_URL}>Login to Calcura</a>
-            </div>
+          <h2 id="free-title">Free for students.</h2>
+          <p>Practice on your phone, tablet or computer, even offline. Sign in with your email. No class or subscription required.</p>
+          <div className="download-actions" id="download">
+            <a className="button" href={WEB_APP_URL}>Open Calcura <Arrow /></a>
+            <DownloadChooser align="end" />
           </div>
         </div>
       </section>

@@ -70,7 +70,7 @@ export default function DownloadChooser({
         ref={triggerRef}
         className={`${variantClass}${sizeClass}`}
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         aria-haspopup="dialog"
         onClick={() => (open ? closeChooser() : openChooser())}
       >

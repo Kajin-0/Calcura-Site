@@ -1,8 +1,5 @@
-/* Self-hosted via Fontsource: no third-party requests, no render-blocking @import to Google. */
+/* The weight stylesheets supply unicode-range so the browser can request
+   only the scripts in use. Per-script Fontsource imports omit these ranges. */
 @import '@fontsource-variable/inter/wght.css';
-@import '@fontsource/stix-two-text/latin-500.css';
-@import '@fontsource/stix-two-text/latin-ext-500.css';
-@import '@fontsource/stix-two-text/greek-500.css';
-@import '@fontsource/stix-two-text/latin-500-italic.css';
-@import '@fontsource/stix-two-text/latin-ext-500-italic.css';
-@import '@fontsource/stix-two-text/greek-500-italic.css';
+@import '@fontsource/stix-two-text/500.css';
+@import '@fontsource/stix-two-text/500-italic.css';

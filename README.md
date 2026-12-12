@@ -60,6 +60,10 @@ npm run build && npm run test:built-site   # the deployed artifact: prerender, a
 
 Source tests render the real components with esbuild (`tests/helpers/render.cjs`) and assert on the HTML visitors receive. `test:built-site` needs a fresh `dist/`.
 
+For an optional keyboard and small-screen smoke check, use the Playwright setup under Brand assets. Start `npm run preview -- --host 127.0.0.1` after the build and run `node tests/marketing-browser.cjs` in a second terminal. Set `PREVIEW_PORT` if the server uses a port other than 4173. The check blocks external requests.
+
+See [the artwork notes](src/assets/brand/README.md) for the Guided screenshot sequence, the room and the brushstroke.
+
 ## Deployment
 
 `.github/workflows/deploy-pages.yml` runs the source gates, builds, runs the artifact gate, then publishes `dist/` to GitHub Pages. It runs only on pushes to `main` (and manual dispatch). `.github/workflows/check.yml` runs the same gates on pull requests.
@@ -78,7 +82,7 @@ node brand/render-assets.cjs
 
 Commit the regenerated files in `public/`.
 
-Every Calcura logo (header, footer, download tile, favicon, touch icon, social cards) uses the exact integral outline of the app icon, `calcura/branding/calcura-integral-mark.svg`, exposed as `CalcuraIntegralMark` in `src/components/Icons.jsx`. Colors may vary per surface; do not swap in a font glyph or another integral. `IntegralGlyph` is typeset math for the app previews, not the logo.
+Every Calcura logo (header, footer, favicon, touch icon, social cards) uses the exact integral outline of the app icon, `calcura/branding/calcura-integral-mark.svg`, exposed as `CalcuraIntegralMark` in `src/components/Icons.jsx`. Colors may vary per surface; do not swap in a font glyph or another integral. `IntegralGlyph` is typeset math for the app previews, not the logo.
 
 ## Related
 

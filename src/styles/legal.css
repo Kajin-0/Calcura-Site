@@ -34,3 +34,7 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.page-legal .page-hero .shell {
+  max-width: 72ch;
+}

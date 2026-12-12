@@ -101,8 +101,8 @@ export default function SiteHeader({ active = '' }) {
           </nav>
           <div className="header-links">
             <a className="header-login" href={WEB_APP_URL}>
-              <span className="login-full">Login to Calcura</span>
-              <span className="login-short">Login</span>
+              <span className="login-full">Student sign in</span>
+              <span className="login-short">Sign in</span>
             </a>
             <a className="button button-secondary button-small" href={TEACHER_SIGN_IN_URL}>Teacher access</a>
           </div>

@@ -1041,15 +1041,21 @@
 }
 
 /* ---------- Scale ----------
-   Desktop two-column rows show the screen at about 66% so text and preview sit side by side in one window.
+   Desktop two-column rows show the screen at about 77% so text and preview sit side by side in one window.
    Stacked rows grow it, and it steps down so it never outgrows a phone. */
 .feature-stage {
-  --app-zoom: 0.664;
+  --app-zoom: 0.77;
 }
 
 @media (max-width: 64rem) {
   .feature-stage {
     --app-zoom: 0.854;
+  }
+}
+
+@media (46rem < width <= 54rem) {
+  .feature-stage {
+    --app-zoom: 0.705;
   }
 }
 

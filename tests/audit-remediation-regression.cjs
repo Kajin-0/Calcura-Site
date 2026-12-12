@@ -129,13 +129,16 @@ for (const [name, html] of [
     `AUD-019: ${name} page must not claim learning progress "stays on the device unless..."`
   );
 }
+// The seven-day sample now lives in the Progress illustration. Check the
+// rendered metric itself, independently of the length of the intervening SVG.
+const report = textOf(element(homeHtml, 'div', 'app-progress-screen'));
 check(
-  !/Last 7 days[\s\S]{0,160}8 days/.test(homeHtml) && !/7 Days[\s\S]{0,160}>8</.test(homeHtml),
+  !/Last 7 days.*8 days/i.test(textOf(homeHtml)) && !/7 Days[\s\S]{0,160}>8</.test(homeHtml),
   'AUD-019: 7-day progress preview must not show 8 active days in 7 days'
 );
 check(
-  /Last 7 days[\s\S]{0,240}5 days/.test(homeHtml),
-  'AUD-019: Home hero progress preview must show an internally consistent 7-day metric (5 days)'
+  /Illustrative sample · Last 7 days .*Practice days 5 days Total 153 Correct 131 Incorrect 16 Abandoned 6/.test(report),
+  'AUD-019: Progress must identify the sample, five practice days in seven and consistent totals'
 );
 check(
   contactHtml.includes('Billing / Subscription') && contactHtml.includes('Privacy / Account Deletion'),

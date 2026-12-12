@@ -72,6 +72,10 @@ for (const page of PAGES) {
   // Fonts: the critical Inter file is preloaded and exists; nothing is fetched from a third party.
   const preload = html.match(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin \/>/);
   check(preload, `${label}: critical font preload`);
+  const fonts = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map(m => m[1]);
+  check(fonts.every(name => /\b(?:inter-latin-wght|stix-two-text-latin-500)-(normal|italic)-/.test(name)), label + ': Latin font preloads only');
+  check(fonts.some(name => name.includes('stix-two-text-latin-500-normal-')), label + ': preload the heading font');
+  check(fonts.some(name => name.includes('stix-two-text-latin-500-italic-')) === ['/', '/classroom/'].includes(page.url), label + ': italic only for the two product headlines');
   check(has(resolveReference(page.url, preload[1])), `${label}: preloaded font must exist (${preload[1]})`);
   check(!/fonts\.googleapis|fonts\.gstatic/.test(html), `${label}: no third-party font requests`);
   check(!/localhost|127\.0\.0\.1|\/src\/entries\//.test(html), `${label}: no dev-server references in the built page`);
@@ -108,7 +112,7 @@ const size = (pattern) => assets.filter((name) => pattern.test(name)).reduce((su
 check(size(/\.js$/) < 300 * 1024, `Total JavaScript must stay under 300 kB (got ${(size(/\.js$/) / 1024).toFixed(1)} kB)`);
 check(size(/\.css$/) < 90 * 1024, `Total CSS must stay under 90 kB (got ${(size(/\.css$/) / 1024).toFixed(1)} kB)`);
 check(!assets.some((name) => /\.map$/.test(name)), 'Source maps must not ship');
-// Only latin Inter is on the critical path; the other subsets must stay lazy (unicode-range).
+// Preload only Latin faces. The other subsets stay lazy via unicode-range.
 check(assets.some((name) => /^inter-latin-wght-normal-.+\.woff2$/.test(name)), 'Inter Latin must be bundled');
 check(assets.some((name) => /^stix-two-text-latin-500-normal-.+\.woff2$/.test(name)), 'STIX Two Text must be bundled for maths');
 

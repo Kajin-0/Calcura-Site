@@ -11,7 +11,7 @@
   background: var(--accent);
   color: #fff;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 620;
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
@@ -102,8 +102,8 @@
   color: var(--ink);
   min-height: 2.75rem;
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 740;
+  letter-spacing: -0.055em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -127,11 +127,12 @@
 
 /* ───────────── Header ───────────── */
 .site-header {
+  container: masthead / inline-size;
   position: sticky;
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: rgba(254, 253, 251, 0.98);
+  background: var(--surface);
 }
 
 .header-bar {
@@ -176,9 +177,20 @@
 }
 
 .header-nav a[aria-current='page'] {
-  background: var(--accent-soft);
   color: var(--accent-strong);
-  font-weight: 700;
+  font-weight: 660;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 2px;
+}
+
+.header-end .button {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.header-end .button:hover {
+  background: var(--accent-strong);
 }
 
 .header-login {
@@ -196,6 +208,35 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+@media (min-width: 64.0625rem) {
+  .header-bar {
+    gap: 0.625rem;
+  }
+
+  .header-nav {
+    margin-left: 1.75rem;
+  }
+
+  .header-links {
+    gap: 0;
+  }
+
+  .header-login {
+    font-weight: 560;
+  }
+
+  .header-links .button {
+    font-size: 0.9375rem;
+    background: transparent;
+    border-color: transparent;
+    font-weight: 560;
+  }
+
+  .header-links .button:hover {
+    background: var(--surface-alt);
+  }
 }
 
 .login-short,
@@ -226,8 +267,8 @@
 }
 
 @media (max-width: 75rem) {
-  .header-bar {
-    gap: 1.25rem;
+  .header-nav {
+    margin-left: 0;
   }
 
   .login-full {
@@ -287,15 +328,13 @@
     visibility: hidden;
     opacity: 0;
     transform: translateY(-0.5rem);
-    transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease),
-      visibility 0s linear var(--t-fast);
+    transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
 
   .header-menu[data-open='true'] {
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition-delay: 0s;
   }
 
   .header-nav {
@@ -364,6 +403,10 @@
   top: calc(100% + 0.6rem);
   z-index: 60;
   width: min(21rem, calc(100vw - var(--gutter) * 2));
+  max-height: calc(100dvh - var(--header-h) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-margin-block: 1rem;
   padding: 0.65rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
@@ -400,7 +443,7 @@
   padding: 0.25rem 0;
   color: var(--text-subtle);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 620;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -546,7 +589,7 @@
   margin-bottom: 0.6rem;
   color: var(--ink);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 620;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -601,7 +644,7 @@
   }
 }
 
-/* ????????????? Small phones (up to 360px) ?????????????
+/* Small phones (up to 360px)
    The header must stay on one line down to 320px (WCAG reflow): brand + Download + menu. Tap targets
    keep their full size; only decorative padding and the wordmark scale. */
 @media (max-width: 22.5rem) {
@@ -630,6 +673,18 @@
 
   .header-end .button-small {
     padding: 0 0.75rem;
+  }
+}
+
+/* The integral still links home when large text leaves too little room
+   for the wordmark next to the two full-size targets. */
+@container masthead (width < 20rem) {
+  .header-bar .brand-name {
+    display: none;
+  }
+
+  .header-bar .button-small {
+    padding-inline: 0.625rem;
   }
 }
 

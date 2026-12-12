@@ -97,12 +97,8 @@ function toPx(value, depth = 0) {
   if (length) return Number(length[1]) * (length[2] === 'rem' ? 16 : 1);
   return null;
 }
-// The hero phone and its floating Learning Progress card, and the four feature screens (`.app-*`), are
-// replicas of the real app UI, so their type is the app's own small sizes. That is allowed only because
-// they are aria-hidden illustration described once by the wrapper's label (asserted against the
-// rendered markup in section 5 below); they still may not go under 9px. Every other rule keeps the
-// 12px floor.
-const REPLICA_SELECTORS = [/^\.phone-/, /^\.floating-progress/, /^\.progress-metrics/, /^\.app-/];
+// Only the four aria-hidden replicas in the product tour use the app's own small type.
+const REPLICA_SELECTORS = [/^\.app-/];
 const REPLICA_FLOOR_PX = 9;
 for (const [file, source] of Object.entries(css)) {
   for (const rule of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -280,16 +276,27 @@ for (const [key, html] of Object.entries(rendered)) {
   // role="img" containers must carry a label.
   for (const tag of html.matchAll(/<[a-z0-9]+\b[^>]*\srole="img"[^>]*>/g)) check(attr(tag[0], 'aria-label'), `${label}: role="img" needs aria-label`);
 
-  // The hero phone replica is exempt from the 12px text floor (see section 2) only while it is hidden
-  // from assistive technology and described once by its wrapper.
+  // The example uses real screenshots. Describe the math, reserve its full
+  // space, and keep the other four steps off the initial request path.
   if (key === 'home') {
-    const hero = element(html, 'div', 'class="hero-visual"');
-    const heroOpen = (hero.match(/^<div\b[^>]*>/) || [''])[0];
-    check(/\srole="img"/.test(heroOpen) && attr(heroOpen, 'aria-label'), 'home: .hero-visual must be one labelled role="img"');
-    for (const cls of ['phone-shell', 'floating-progress']) {
-      const open = (hero.match(new RegExp(`<div\\b[^>]*class="${cls}"[^>]*>`)) || [''])[0];
-      check(/\saria-hidden="true"/.test(open), `home: .${cls} is a text-size-exempt replica and must be aria-hidden`);
+    const example = element(html, 'figure', 'class="example"');
+    const shot = example.match(/<img\b[^>]*>/)?.[0] || '';
+    check(attr(shot, 'src') === '/practice/guided-1.webp', 'home: start at the first Guided capture');
+    check(attr(shot, 'width') === '780' && attr(shot, 'height') === '1560', 'home: reserve capture dimensions');
+    check(/Step 1 of 5.*cosine.*5t/.test(attr(shot, 'alt')), 'home: describe the exercise and the current step');
+    check(example.includes('aria-live="polite"') && example.includes('aria-atomic="true"'), 'home: announce example changes');
+    check(/<button\b[^>]*aria-label="Previous step"[^>]*aria-disabled="true"/.test(example), 'home: start boundary');
+    check(/<button\b[^>]*aria-label="Next step"[^>]*aria-disabled="false"/.test(example), 'home: next example step available');
+    check(!/guided-[2-5]\.webp/.test(html), 'home: subsequent steps load on demand');
+    for (let i = 1; i <= 5; i++) {
+      const bytes = fs.readFileSync(path.join(root, 'public/practice', 'guided-' + i + '.webp'));
+      check(bytes.toString('ascii', 8, 12) === 'WEBP' && bytes.length < 64 * 1024, 'home: small WebP capture for step ' + i);
     }
+    check(anchors(element(html, 'section', 'class="hero"')).some(a => a.href === '/app/' && a.text === 'Start practicing'),
+      'home: the primary action opens practice directly');
+    const choices = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*name="preview"[^>]*>/g)];
+    check(choices.length === 4 && choices.filter(([tag]) => tag.includes('checked=""')).length === 1,
+      'home: expose all four previews as one keyboard-selectable group');
 
     // The four feature screens are replicas of real app screens. Each is one labelled image whose inner
     // markup is hidden from assistive technology, which is what justifies their app-sized type.
