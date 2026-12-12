@@ -108,6 +108,9 @@ for (const loc of read('sitemap.xml').matchAll(/<loc>https:\/\/calcura\.study(\/
 
 // Bundle budget (raw bytes). Generous but real: a framework swap or accidental import trips it.
 const assets = fs.readdirSync(path.join(dist, 'assets'));
+for (const file of assets.filter(name => name.endsWith('.css'))) {
+  check(!/data:font\//i.test(read('assets/' + file)), file + ': font-src self requires emitted font files');
+}
 const size = (pattern) => assets.filter((name) => pattern.test(name)).reduce((sum, name) => sum + fs.statSync(path.join(dist, 'assets', name)).size, 0);
 check(size(/\.js$/) < 300 * 1024, `Total JavaScript must stay under 300 kB (got ${(size(/\.js$/) / 1024).toFixed(1)} kB)`);
 check(size(/\.css$/) < 90 * 1024, `Total CSS must stay under 90 kB (got ${(size(/\.css$/) / 1024).toFixed(1)} kB)`);

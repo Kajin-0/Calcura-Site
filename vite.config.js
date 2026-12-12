@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: {
+    // Even the smallest STIX subsets must be same-origin files under font-src 'self'.
+    assetsInlineLimit: (file) => /\.woff2?$/i.test(file) ? false : undefined,
     rollupOptions: {
       input: {
         home: 'index.html',
