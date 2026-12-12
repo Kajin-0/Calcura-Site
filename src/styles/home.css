@@ -310,9 +310,16 @@
   color: var(--on-dark-muted);
 }
 
-.promo-inner .dashboard-preview {
+.promo-shot {
+  width: 100%;
+  aspect-ratio: 1200 / 810;
   align-self: end;
   border-radius: 1rem 1rem 0 0;
+}
+
+.promo-shot noscript {
+  display: block;
+  border-radius: inherit;
 }
 
 .promo-actions .button-white {
@@ -377,7 +384,7 @@
   .promo-copy {
     padding: 0;
   }
-  .promo-inner .dashboard-preview {
+  .promo-shot {
     align-self: center;
     border-radius: var(--radius-md);
   }
@@ -472,12 +479,15 @@
     gap: 2.5rem;
     padding-bottom: 0;
   }
-  .promo-inner .dashboard-preview {
+  .promo-shot {
     border-radius: var(--radius-md) var(--radius-md) 0 0;
   }
 }
 
 @media (max-width: 32rem) {
+  .promo-shot {
+    aspect-ratio: 780 / 1480;
+  }
   .hero-inner {
     padding-top: 2.625rem;
     gap: 1rem;

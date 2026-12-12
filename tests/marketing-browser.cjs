@@ -90,6 +90,18 @@ async function review(browser, width, height) {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     for (const route of ['/', '/classroom/']) {
       await page.goto(origin + route);
+      if (route === '/') {
+        await page.evaluate(() => document.fonts.ready);
+        const requests = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name));
+        assert.ok(!requests.some(url => url.includes('/classroom-demonstration')), 'wait until the teacher promotion approaches');
+        assert.ok(!requests.some(url => url.includes('/app/')), 'no student app traffic on the homepage');
+        assert.equal(requests.filter(url => url.includes('/practice-room-')).length, 1);
+        const promo = page.locator('.classroom-promo');
+        const box = await promo.boundingBox();
+        await promo.scrollIntoViewIfNeeded();
+        await promo.locator('img').evaluate(img => img.decode());
+        assert.equal((await promo.boundingBox()).height, box.height, 'reserve the screenshot space before loading');
+      }
       const preview = page.locator('.dashboard-preview img');
       await preview.scrollIntoViewIfNeeded();
       const [src, w, h] = await preview.evaluate(async img => {
@@ -185,6 +197,13 @@ async function reviewRotation(browser) {
   const browser = await chromium.launch();
   try {
     await reviewRotation(browser);
+    const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    await staticPage.goto(origin);
+    const fallback = staticPage.locator('.classroom-promo img');
+    await fallback.scrollIntoViewIfNeeded();
+    await fallback.evaluate(img => img.decode());
+    assert.equal(await fallback.evaluate(img => img.naturalWidth), 780, 'the screenshot works without scripting');
+    await staticPage.close();
     for (const [width, height] of [[320, 568], [390, 844], [568, 320], [1440, 900]]) {
       await review(browser, width, height);
     }

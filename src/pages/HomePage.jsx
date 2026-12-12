@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import ClassroomScreenshot from '../components/ClassroomScreenshot.jsx';
 import DownloadChooser from '../components/DownloadChooser.jsx';
 import { Arrow, BookIcon, GraphIcon, ProgressIcon, StepsIcon } from '../components/Icons.jsx';
@@ -68,6 +69,29 @@ function FeatureTour() {
   );
 }
 
+// Browsers can request even lazy images several screens ahead. Wait until
+// the promotion is approaching and keep a full picture for script-free visits.
+function TeacherScreenshot() {
+  const frame = useRef(null);
+  const [nearby, setNearby] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: '800px 0px' });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="promo-shot" ref={frame}>
+      {nearby ? <ClassroomScreenshot lazy /> : <noscript><ClassroomScreenshot lazy /></noscript>}
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <PageShell active="home" pageClass="page-home">
@@ -100,7 +124,7 @@ export default function HomePage() {
               <a className="button button-ghost-light" href="/classroom/">Explore Classroom</a>
             </div>
           </div>
-          <ClassroomScreenshot lazy />
+          <TeacherScreenshot />
         </div>
       </section>
 

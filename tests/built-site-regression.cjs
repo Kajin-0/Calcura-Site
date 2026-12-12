@@ -82,7 +82,30 @@ for (const page of PAGES) {
 
   // Script + styles are wired.
   check(/<script type="module" crossorigin src="[^"]+\.js"><\/script>/.test(html), `${label}: module entry script`);
-  check(/<link rel="stylesheet" crossorigin href="[^"]+\.css">/.test(html), `${label}: stylesheet`);
+  if (page.url === '/') {
+    // The entire shared and page-specific styles must be present, in order,
+    // with every URL rebased from the stylesheet to the document.
+    let previous = -1;
+    for (const chunk of ['mount', 'home']) {
+      const css = fs.readdirSync(path.join(dist, 'assets')).filter(name => name.startsWith(chunk + '-') && name.endsWith('.css'));
+      check(css.length === 1, `home: expected one ${chunk} stylesheet`);
+      const expected = read('assets/' + css[0]).replaceAll('url(./', 'url(./assets/');
+      const position = html.indexOf('<style>' + expected + '</style>');
+      check(position > previous && position < html.indexOf('</head>'), `home: complete inline ${chunk} stylesheet in cascade order`);
+      previous = position;
+    }
+    check(!html.includes('rel="stylesheet"'), 'home: no second request for inlined styles');
+    const room = html.match(/<link rel="preload" as="image" href="([^"]+practice-room-[^"]+.webp)"[^>]*fetchpriority="high"/);
+    check(room && html.includes('url(' + room[1] + ')'), 'home: prioritize the exact hero background URL');
+  } else {
+    check(/<link rel="stylesheet" crossorigin href="[^"]+\.css">/.test(html), `${label}: stylesheet`);
+  }
+  for (const [, ref] of html.matchAll(/url\(["']?(\.{0,2}\/(?:\.\.\/)*assets\/[^"')]+)["']?\)/g)) {
+    check(has(resolveReference(page.url, ref)), `${label}: inline asset ${ref} must exist`);
+  }
+  for (const font of fonts) {
+    check(font.includes('-core-') && html.includes(`url("${font}")`), `${label}: only preload the applied font subset`);
+  }
 
   if (page.absolute) {
     // 404.html is served at /anything/deep/inside, so no URL may be page-relative.

@@ -4,6 +4,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { initialFonts } from './initial-fonts.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -22,17 +23,7 @@ const PAGES = [
 const EMPTY_ROOT = '<div id="root"></div>';
 
 const assets = await readdir(path.join(dist, 'assets'));
-// Load only the visible Latin faces up front. Italic is part of the two
-// product headlines. All other subsets stay on demand via unicode-range.
-function preloadLinks(prefix, key) {
-  const faces = ['inter-latin-wght-normal', 'stix-two-text-latin-500-normal'];
-  if (key === 'home' || key === 'classroom') faces.push('stix-two-text-latin-500-italic');
-  return faces.map((face) => {
-    const file = assets.find((name) => name.startsWith(face + '-') && name.endsWith('.woff2'));
-    if (!file) throw new Error(`Missing built font for ${face}`);
-    return `<link rel="preload" href="${prefix}assets/${file}" as="font" type="font/woff2" crossorigin />`;
-  }).join('\n    ');
-}
+const preloadLinks = await initialFonts(path.join(dist, 'assets'), assets);
 
 for (const page of PAGES) {
   const target = path.join(dist, page.file);
@@ -49,6 +40,16 @@ for (const page of PAGES) {
   // Same prefix Vite used for this page's own assets, so the preload always matches a real file.
   const depth = page.file.split('/').length - 1;
   const prefix = page.absoluteAssets ? '/' : depth === 0 ? './' : '../'.repeat(depth);
+
+  // The home styles compress to about 10 KB. Serve them with the first
+  // response so neither stylesheet round trip blocks the prerendered hero.
+  if (page.key === 'home') {
+    for (const [link, file] of html.matchAll(/<link rel="stylesheet" crossorigin href="(\.\/assets\/[^"]+\.css)">/g)) {
+      const css = await readFile(path.join(dist, file), 'utf8');
+      const inline = css.replaceAll('url(./', 'url(./assets/');
+      html = html.replace(link, () => `<style>${inline}</style>`);
+    }
+  }
 
   const markup = render(page.key);
   // Function replacers: rendered copy contains "$" (prices) which String.replace would treat specially.
