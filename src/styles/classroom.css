@@ -84,20 +84,12 @@
 }
 
 .tools-grid dt {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line-strong);
   color: var(--ink);
   font-size: var(--text-lg);
   font-weight: 620;
   letter-spacing: -0.025em;
-}
-
-.tools-grid span {
-  font: italic 500 1.625rem/1 var(--font-math);
-  color: var(--text-muted);
 }
 
 .tools-grid dd {

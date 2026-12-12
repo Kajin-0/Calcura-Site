@@ -85,9 +85,9 @@ export default function ClassroomPage() {
         <div className="shell">
           <h2 id="classroom-flow-title">Your first assignment</h2>
           <dl className="tools-grid">
-            {FLOW.map(([name, detail], index) => (
+            {FLOW.map(([name, detail]) => (
               <div key={name}>
-                <dt><span aria-hidden="true">0{index + 1}</span>{name}</dt>
+                <dt>{name}</dt>
                 <dd>{detail}</dd>
               </div>
             ))}
